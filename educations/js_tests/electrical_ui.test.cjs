@@ -32,11 +32,11 @@ test('apparatus stays on shelf until learner chooses a bench position; no target
 test('correct wiring is not assessed or powered until learner explicitly checks',()=>{
  const a=laboratory();a.build();assert(a.get('ee-record').disabled);a.sw();assert.equal(a.get('electrical-lab-app').dataset.powered,'false');a.check();assert.equal(a.get('ee-check').dataset.checked,'true');a.sw();assert.equal(a.get('electrical-lab-app').dataset.powered,'true');assert(a.get('ee-drawing').innerHTML.includes('data-ee-reading="0.30 A"'));a.record('.30','3.00','bright');assert.equal(a.get('ee-mark').textContent,'3/3. Correct.');const note=JSON.parse(a.storage.get('grade7-electrical-simple'))[0];assert(note.prediction&&note.conclusion);a.get('ee-reset').onclick();assert(a.get('ee-notebook-title').textContent.includes('1 entries'));
 });
-test('selecting a parallel challenge keeps learner wiring and demands manual revision',()=>{
- const a=laboratory();a.method('bulbs');a.build({method:'bulbs'});a.check();a.sw();a.record('.15','3','dim');const n=a.get('ee-wire-count').textContent;a.choose('bulbs','parallel');assert.equal(a.get('ee-wire-count').textContent,n);assert(a.get('ee-switch').disabled);a.check();assert.equal(a.get('ee-check').dataset.checked,'false');a.get('ee-clear-wires').onclick();a.build({method:'bulbs',bulbs:'parallel'});a.check();a.sw();a.record('.60','3','bright');assert.equal(a.get('ee-mark').textContent,'3/3. Correct.');assert(a.get('ee-notebook-title').textContent.includes('2 entries'));
+test('changing a challenge preserves and accepts the actual valid wiring',()=>{
+ const a=laboratory();a.method('bulbs');a.build({method:'bulbs'});a.check();a.sw();a.record('.15','3','dim');const n=a.get('ee-wire-count').textContent;a.choose('bulbs','parallel');assert.equal(a.get('ee-wire-count').textContent,n);assert(a.get('ee-switch').disabled);a.check();assert.equal(a.get('ee-check').dataset.checked,'true');assert.match(a.get('ee-detected').textContent,/series/);a.get('ee-clear-wires').onclick();a.build({method:'bulbs',bulbs:'parallel'});a.check();a.sw();a.record('.60','3','bright');assert.equal(a.get('ee-mark').textContent,'3/3. Correct.');assert(a.get('ee-notebook-title').textContent.includes('2 entries'));
 });
 test('current and voltage choices do not auto-reposition meters or reconnect probes',()=>{
- const a=laboratory();a.method('bulbs');a.choose('bulbs','parallel');a.choose('current','b1');a.build({method:'bulbs',bulbs:'parallel',current:'b1'});a.check();assert.equal(a.get('ee-check').dataset.checked,'true');a.sw();a.record('.30','3','bright');const n=a.get('ee-wire-count').textContent;a.choose('voltage','b1');assert.equal(a.get('ee-wire-count').textContent,n);a.check();assert.equal(a.get('ee-check').dataset.checked,'false');a.removeProbe('V+');a.removeProbe('V−');a.wire('v+','b1+');a.wire('v-','b1-');a.check();a.sw();a.record('.30','3','bright');assert.equal(a.get('ee-mark').textContent,'3/3. Correct.');
+ const a=laboratory();a.method('bulbs');a.choose('bulbs','parallel');a.choose('current','b1');a.build({method:'bulbs',bulbs:'parallel',current:'b1'});a.check();assert.equal(a.get('ee-check').dataset.checked,'true');a.sw();a.record('.30','3','bright');const n=a.get('ee-wire-count').textContent;a.choose('voltage','b1');assert.equal(a.get('ee-wire-count').textContent,n);a.check();assert.equal(a.get('ee-check').dataset.checked,'true');assert(a.get('ee-record').disabled);a.removeProbe('V+');a.removeProbe('V−');a.wire('v+','b1+');a.wire('v-','b1-');a.check();a.sw();a.record('.30','3','bright');assert.equal(a.get('ee-mark').textContent,'3/3. Correct.');
 });
 test('incorrect wiring receives feedback only after Check and cannot be energized',()=>{
  const a=laboratory();a.build();a.wire('a+','c1+');assert.equal(a.get('electrical-lab-app').dataset.fault,'false');assert(a.get('ee-check-results').hidden);a.check();assert.equal(a.get('electrical-lab-app').dataset.fault,'true');assert(a.get('ee-check-results').children.some(n=>n.textContent.includes('bypasses')));a.sw();assert.equal(a.get('electrical-lab-app').dataset.powered,'false');
@@ -58,4 +58,57 @@ test('final step opens the notebook and completes only after tested results are 
  let focused=false;a.get('ee-answer-current').focus=()=>{focused=true;};last().children[2].onclick();assert(focused);
  a.build();a.check();assert(a.get('ee-record').disabled);a.record('.30','3','bright');assert(!a.storage.has('grade7-electrical-simple'));assert.notEqual(last().className,'ee-step-done');
  a.sw();assert(!a.get('ee-record').disabled);a.record('.30','3','bright');assert.equal(last().className,'ee-step-done');assert.equal(JSON.parse(a.storage.get('grade7-electrical-simple')).length,1);
+});
+
+
+test('ten numbered wires are individually collected and reusable on the bench',()=>{
+ const a=laboratory();
+ const leads=a.get('ee-shelf-items').children.filter(b=>b.dataset.eeItem.startsWith('wire-'));
+ assert.equal(leads.length,10);
+ a.place('wire-10',600,420);assert(a.get('ee-drawing').innerHTML.includes('data-ee-part="wire-10"'));assert(leads[9].disabled);
+ a.assemble();a.wire('c1-','c2+');assert.equal(a.get('ee-wires').children.length,1);
+ a.get('ee-wires').children[0].onclick();assert(a.get('ee-drawing').innerHTML.includes('data-ee-part="wire-10"'));
+});
+
+
+test('collection procedure uses the same dry cell and bulb names as the shelf',()=>{
+ const a=laboratory();
+ for(const method of ['simple','bulbs','cells']){
+  a.method(method);
+  for(const choice of method==='bulbs'?['series','parallel']:method==='cells'?['single','series','parallel']:['series']){
+   if(method!=='simple')a.choose(method,choice);
+   const text=a.get('ee-steps').children[1].children[1].textContent;
+   assert(text.includes('Dry cell 1'));assert(text.includes('Bulb'));assert(!/holder/i.test(text));
+   assert(text.includes('Ammeter')&&text.includes('Voltmeter'));
+   if(choice!=='single')assert(text.includes('Dry cell 2'));
+
+  }
+ }
+});
+test('closed circuit stays lit while observing, recording, rechecking and attempting edits',()=>{
+ const a=laboratory();a.build();a.check();a.sw();
+ const powered=()=>assert.equal(a.get('electrical-lab-app').dataset.powered,'true');
+ powered();a.get('ee-readings').onchange();powered();a.check();powered();a.record('.30','3','bright');powered();
+ const before=a.get('ee-drawing').innerHTML;a.get('ee-clear-wires').onclick();powered();
+ a.get('ee-drawing').onkeydown({key:'ArrowLeft',target:{closest:()=>({dataset:{eePart:'b1'}})},preventDefault(){}});powered();assert.equal(a.get('ee-drawing').innerHTML,before);
+ a.get('ee-wires').children[0].onclick();powered();assert.match(a.get('ee-feedback').textContent,/Open the switch/);
+ a.sw();assert.equal(a.get('electrical-lab-app').dataset.powered,'false');assert(a.get('ee-drawing').innerHTML.includes('data-ee-lit="false"'));
+ a.get('ee-wires').children[0].onclick();assert(a.get('ee-switch').disabled);
+});
+
+
+test('learner can power a one-cell two-bulb circuit while both meters stay on the shelf',()=>{
+ const a=laboratory();a.method('bulbs');
+ for(const [id,x,y]of [['c1',100,150],['switch',500,150],['b1',100,370],['b2',300,370],['wire-1',650,450],['wire-2',650,450],['wire-3',650,450],['wire-4',650,450]])a.place(id,x,y);
+ for(const pair of [['c1+','s1'],['s2','b1+'],['b1-','b2+'],['b2-','c1-']])a.wire(...pair);
+ a.check();assert.equal(a.get('ee-check').dataset.checked,'true');a.sw();assert.equal(a.get('electrical-lab-app').dataset.powered,'true');assert(a.get('ee-drawing').innerHTML.includes('data-ee-lit="true"'));assert(a.get('ee-record').disabled);assert.match(a.get('ee-detected').textContent,/1 cell.*1.50 V.*series/);
+ a.sw();assert.equal(a.get('electrical-lab-app').dataset.powered,'false');
+});
+
+
+test('simple circuit procedure permits one cell and makes a second cell optional',()=>{
+ const a=laboratory();
+ const instruction=a.get('ee-steps').children[2].children[1].textContent;
+ assert.match(instruction,/Use one cell/);
+ assert.match(instruction,/when using two cells in series/);
 });

@@ -27,3 +27,18 @@
 #ee-steps button{display:block;width:100%;margin-top:.6rem;text-align:left;font-size:inherit;white-space:normal}
 .ee-notebook input,.ee-notebook textarea{scroll-margin-block:2rem}
 @media(min-width:901px){#electrical-lab-app .ee-procedure{position:sticky;top:0;align-self:start;max-height:100dvh;overflow-y:auto;box-sizing:border-box;scrollbar-gutter:stable;padding-bottom:2rem}}
+
+.ee-terminal{touch-action:none}#ee-drawing .ee-port-dot{r:7px}.ee-terminal:focus-visible .ee-port-dot{stroke-width:3;stroke:#d19017}.ee-actions{position:sticky;top:0;z-index:4;background:#17344bf7;border-bottom:1px solid #53798c}.ee-shelf{overflow:auto}#ee-shelf-items button{touch-action:none}
+
+.ee-actions{position:static}#ee-drawing{scroll-margin-block:2rem}
+
+#ee-shelf-items [data-ee-item^="wire-"]{min-height:90px;border-color:#66899c;background:linear-gradient(145deg,#e9f1f4,#c6d8e0)}
+#ee-shelf-items [data-ee-item^="wire-"] svg{height:45px}
+@media(min-width:901px){.ee-shelf{position:sticky;top:0;max-height:100vh;align-self:start;overflow:auto}}
+@media(max-width:450px){#ee-shelf-items{grid-template-columns:repeat(4,minmax(0,1fr))}#ee-shelf-items button{min-height:100px;padding:.25rem}#ee-shelf-items svg{height:55px}#ee-shelf-items strong{font-size:.62rem}#ee-shelf-items [data-ee-item^="wire-"]{min-height:72px}#ee-shelf-items [data-ee-item^="wire-"] svg{height:32px}}
+
+.ee-loose-plug{cursor:crosshair;touch-action:none}.ee-loose-plug:focus{outline:none}.ee-loose-plug:focus rect{stroke:#087e7a;stroke-width:2}
+
+.ee-loose-plug{cursor:crosshair;touch-action:none}.ee-loose-plug:focus{outline:none}.ee-loose-plug:focus rect{stroke:#087e7a;stroke-width:2}
+
+#ee-detected:empty{display:none}#ee-detected:not(:empty){margin:0;padding:.65rem 1rem;background:#183d48;color:#c4e9de}.ee-app[data-fault="false"] .ee-check-results{background:#1e4054;color:#d7ecf5}

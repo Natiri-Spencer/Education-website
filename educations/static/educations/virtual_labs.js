@@ -56,8 +56,7 @@
         document.getElementById("lesson-page-title").textContent = lesson.title;
         document.getElementById("lesson-science-link").textContent = lesson.title;
         lessonContent.replaceChildren(document.getElementById(lesson.template).content.cloneNode(true));
-        selectLessonTab("introduction");
-        showStage("lesson");
+        openExperiment();
     }
 
     document.getElementById("brand-back").addEventListener("click", (event) => {
@@ -66,7 +65,7 @@
             showStage("dashboard");
         } else if (!stages.simulation.hidden) {
             event.preventDefault();
-            showStage("lesson");
+            showStage("dashboard");
         }
     });
     document.getElementById("dashboard-home").addEventListener("click", () => showStage("dashboard"));
@@ -105,16 +104,13 @@
             return;
         }
         if (!event.target.closest("#view-experiment")) return;
-        document.getElementById("notebook-lab-app").hidden = true;
-        document.getElementById("electrical-lab-app").hidden = true;
-        document.getElementById("magnetism-lab-app").hidden = true;
-        document.getElementById("commercial-lab-app").hidden = true;
-        document.querySelector("#simulation-view > .lab-app").hidden = selectedLesson !== "acids";
-        document.getElementById("apparatus-lab-app").hidden = selectedLesson !== "apparatus";
-        document.getElementById("mixture-lab-app").hidden = selectedLesson !== "mixtures";
-        selectLessonTab("procedure");
-        showStage("simulation");
+        openExperiment();
     });
+    function openExperiment() {
+        const target=selectedLesson==='apparatus'?'apparatus-lab-app':selectedLesson==='mixtures'?'mixture-lab-app':stages.simulation.querySelector(':scope > .lab-app').id;
+        stages.simulation.querySelectorAll(':scope > .lab-app').forEach(app=>{app.hidden=app.id!==target;});
+        showStage('simulation');
+    }
     document.addEventListener("click", (event) => {
         const methodButton = event.target.closest("[data-mixture-method]");
         if (!methodButton) return;
@@ -122,17 +118,17 @@
     });
     document.getElementById("back-to-lesson").addEventListener("click", () => {
         if (document.fullscreenElement) document.exitFullscreen();
-        showStage("lesson");
+        showStage("dashboard");
         selectLessonTab("procedure");
     });
     document.getElementById("commercial-back").addEventListener("click", () => {
         if (document.fullscreenElement) document.exitFullscreen();
-        showStage("lesson");
+        showStage("dashboard");
         selectLessonTab("procedure");
     });
     document.getElementById("apparatus-back-to-lesson").addEventListener("click", () => {
         if (document.fullscreenElement) document.exitFullscreen();
-        showStage("lesson");
+        showStage("dashboard");
         selectLessonTab("procedure");
     });
     document.getElementById("apparatus-fullscreen").addEventListener("click", async () => {
@@ -145,7 +141,7 @@
     });
     document.getElementById("mixture-back-to-lesson").addEventListener("click", () => {
         if (document.fullscreenElement) document.exitFullscreen();
-        showStage("lesson");
+        showStage("dashboard");
         selectLessonTab("procedure");
     });
     document.getElementById("mixture-fullscreen").addEventListener("click", async () => {
@@ -925,6 +921,12 @@
     });
 
     const mixtureMethods = {
+        'simple-distillation': {
+            title: 'Simple distillation', objective: 'Recover water from a salt solution.',
+            safety: 'Virtual experiment. Heat gently, keep the receiver open, and stop while liquid remains.',
+            steps: [{title:'Prepare, assemble and distil',description:'Use the hands-on workbench below.',icon:'⚗',label:'Salt and water',caption:'Salt remains in the flask while water is collected.'}],
+            result:'Water collects in the receiver; salt remains in the boiling flask.'
+        },
         evaporation: {
             title: "Evaporation",
             objective: "Separate dissolved salt from salt solution.",
@@ -992,6 +994,7 @@
         },
     };
     const mixtureShelfItems = {
+        'simple-distillation': [],
         evaporation: [
             { icon: "🥣", name: "Evaporating dish", note: "Holds the salt solution." },
             { icon: "♜", name: "Tripod and wire gauze", note: "Support the dish above the heater." },

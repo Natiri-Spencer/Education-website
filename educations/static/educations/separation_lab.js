@@ -206,7 +206,7 @@
     }
     function activate() {
         const next = methods[app.dataset.activeMethod] ? app.dataset.activeMethod : null;
-        if (app.hidden || document.getElementById('simulation-view').hidden) { if (key) pause(); return; }
+        if (app.hidden || document.getElementById('simulation-view').hidden) { if (key && state(key).running) pause(); return; }
         if (next === key) return;
         saveDraft(); pause(); key=next; root.hidden=!key; app.dataset.handsOn=String(Boolean(key));
         if (!key) return;

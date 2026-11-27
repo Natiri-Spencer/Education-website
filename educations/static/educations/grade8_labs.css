@@ -17,3 +17,5 @@
 #g8-drawing .g8-visking-scene text{fill:#143b57;stroke:none;font-family:system-ui,sans-serif}#g8-visking-reference{padding:14px;background:#edf6fb;color:#18374f}
 
 #g8-drawing .g8-diffusion-scene text{fill:#213a58;stroke:none;font-family:system-ui,sans-serif}
+
+#g8-atom-link{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .7rem;border:1px solid #87aaba;border-radius:7px;color:#c7f3e6;font-size:.8rem;text-decoration:none}#g8-atom-link[hidden]{display:none}

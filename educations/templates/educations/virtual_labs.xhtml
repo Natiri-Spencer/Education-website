@@ -5,10 +5,13 @@
 {% block body_class %}virtual-labs-body{% endblock %}
 
 {% block extra_head %}
+<link rel="stylesheet" href="{% static 'educations/measuring_current.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'educations/simple_distillation.css' %}?v=6">
+<link rel="stylesheet" href="{% static 'educations/magnetic_poles.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'educations/virtual_labs.css' %}?v=30">
 <link rel="stylesheet" href="{% static 'educations/separation_lab.css' %}?v=5">
 <link rel="stylesheet" href="{% static 'educations/magnetism.css' %}?v=1">
-<link rel="stylesheet" href="{% static 'educations/electrical_energy.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'educations/electrical_energy.css' %}?v=7">
 <link rel="stylesheet" href="{% static 'educations/energy_sources.css' %}?v=1">
 <link rel="stylesheet" href="{% static 'educations/lab_notebooks.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'educations/mathematics.css' %}?v=2">
@@ -72,6 +75,7 @@
             <section class="lab-card-group" aria-labelledby="investigation-heading" {% if not grade_has_labs %}hidden{% endif %}>
                 <h3 id="investigation-heading">Scientific Investigation</h3>
                 <div class="lesson-card-grid">
+                    {% if selected_grade == "7" %}<a href="{% url 'educations:microscope_lab' %}" id="open-microscope" class="lesson-card lesson-card-orange available-lesson"><span class="lesson-card-icon" aria-hidden="true">🔬</span><span class="lesson-card-title">Microscope</span><span class="availability-pill">Lab available</span><span class="lesson-card-arrow" aria-hidden="true">→</span></a><button type="button" id="open-measuring-current" class="lesson-card lesson-card-blue available-lesson"><span class="lesson-card-icon" aria-hidden="true">⚡</span><span class="lesson-card-title">Measuring current</span><span class="availability-pill">Lab available</span><span class="lesson-card-arrow" aria-hidden="true">→</span></button>{% endif %}
                     <button type="button" id="open-apparatus-lesson" class="lesson-card lesson-card-orange available-lesson" {% if not grade_has_labs %}hidden{% endif %}>
                         <span class="lesson-card-icon" aria-hidden="true">🔬</span><span class="lesson-card-title">Laboratory Apparatus &amp; Instruments</span><span class="availability-pill">Lab available</span><span class="lesson-card-arrow" aria-hidden="true">→</span>
                     </button>
@@ -83,6 +87,7 @@
                     <button type="button" id="open-acids-lesson" class="lesson-card lesson-card-orange available-lesson" {% if not grade_has_labs %}hidden{% endif %}>
                         <span class="lesson-card-icon" aria-hidden="true">🔬</span><span class="lesson-card-title">Acids, Bases, and Indicators</span><span class="availability-pill">Lab available</span><span class="lesson-card-arrow" aria-hidden="true">→</span>
                     </button>
+                    <button type="button" data-open-commercial class="lesson-card lesson-card-blue available-lesson" {% if not grade_has_labs %}hidden{% endif %}><span class="lesson-card-icon" aria-hidden="true">⚗</span><span class="lesson-card-title">Commercial Indicators</span><span class="availability-pill">Lab available</span><span class="lesson-card-arrow" aria-hidden="true">→</span></button>
                     <button type="button" id="open-mixtures-lesson" class="lesson-card lesson-card-blue available-lesson" {% if not grade_has_labs %}hidden{% endif %}>
                         <span class="lesson-card-icon" aria-hidden="true">🔬</span><span class="lesson-card-title">Mixtures</span><span class="availability-pill">Lab available</span><span class="lesson-card-arrow" aria-hidden="true">→</span>
                     </button>
@@ -244,7 +249,7 @@
             </div>
             <div class="lab-header-actions">
                 <button type="button" id="toggle-lab-fullscreen" class="lab-icon-button" aria-label="Enter full screen" title="Full screen">⛶</button>
-                <button type="button" id="back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Close experiment" title="Back to lesson">×</button>
+                <button type="button" id="back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Close experiment" title="Back to labs">×</button>
             </div>
         </header>
 
@@ -340,7 +345,7 @@
             <div class="lab-app-title"><h2 id="apparatus-lab-title">INTEGRATED SCIENCE | LABORATORY APPARATUS &amp; INSTRUMENTS | GRADE 7</h2></div>
             <div class="lab-header-actions">
                 <button type="button" id="apparatus-fullscreen" class="lab-icon-button" aria-label="Enter full screen" title="Full screen">⛶</button>
-                <button type="button" id="apparatus-back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Back to lesson" title="Back to lesson">×</button>
+                <button type="button" id="apparatus-back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Back to labs" title="Back to labs">×</button>
             </div>
         </header>
         <div class="apparatus-activity-layout">
@@ -397,7 +402,7 @@
             <div class="lab-app-title"><h2 id="mixture-lab-title">INTEGRATED SCIENCE | MIXTURES | GRADE 7</h2></div>
             <div class="lab-header-actions">
                 <button type="button" id="mixture-fullscreen" class="lab-icon-button" aria-label="Enter full screen" title="Full screen">⛶</button>
-                <button type="button" id="mixture-back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Back to lesson" title="Back to lesson">×</button>
+                <button type="button" id="mixture-back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Back to labs" title="Back to labs">×</button>
             </div>
         </header>
         <div class="mixture-simulation-layout">
@@ -417,6 +422,7 @@
                         </div>
                     </section><h3 class="shared-method-label">Separation methods</h3>
                 <nav class="mixture-method-nav" aria-label="Choose a separation method">
+                    <button type="button" data-mixture-select="simple-distillation" aria-pressed="false">Simple distillation <small>Salt and water</small></button>
                     <button type="button" data-mixture-select="evaporation" aria-pressed="true">Evaporation <small>Salt solution</small></button>
                     <button type="button" data-mixture-select="sublimation" aria-pressed="false">Sublimation <small>Ammonium chloride &amp; common salt</small></button>
                     <button type="button" data-mixture-select="distillation" aria-pressed="false">Fractional distillation <small>Water &amp; ethanol</small></button>
@@ -432,6 +438,7 @@
                 </div>
                 {% include 'educations/evaporation.xhtml' %}
                 {% include 'educations/separation_lab.xhtml' %}
+                {% include 'educations/simple_distillation.xhtml' %}
                 <div class="mixture-progress-track" role="progressbar" aria-label="Simulation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mixture-progress-fill"></span></div>
                 <div class="mixture-simulation-columns">
                     <section class="mixture-scene-card" aria-label="Simulation scene">
@@ -461,28 +468,37 @@
     </section>
 
     {% include 'educations/magnetism.xhtml' %}
+    {% include 'educations/magnetic_poles.xhtml' %}
     {% include 'educations/electrical_energy.xhtml' %}
     {% include 'educations/energy_sources.xhtml' %}
     {% include 'educations/lab_notebooks.xhtml' %}
     </section>
 </div>
+    {% if selected_grade == '7' %}{% include 'educations/measuring_current.xhtml' %}{% endif %}
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{% static 'educations/lab_notebook_store.js' %}?v=6" defer></script>
+<script src="{% static 'educations/lab_notebook_store.js' %}?v=10" defer></script>
 <script src="{% static 'educations/lab_notebooks.js' %}?v=1" defer></script>
-<script src="{% static 'educations/electrical_model.js' %}?v=2" defer></script>
-<script src="{% static 'educations/electrical_apparatus.js' %}?v=2" defer></script>
-<script src="{% static 'educations/electrical_energy.js' %}?v=4" defer></script>
+<script src="{% static 'educations/electrical_model.js' %}?v=6" defer></script>
+<script src="{% static 'educations/electrical_apparatus.js' %}?v=3" defer></script>
+<script src="{% static 'educations/measuring_current_model.js' %}?v=3" defer></script>
+<script src="{% static 'educations/measuring_current.js' %}?v=3" defer></script>
+<script src="{% static 'educations/electrical_energy.js' %}?v=10" defer></script>
 <script src="{% static 'educations/energy_sources.js' %}?v=1" defer></script>
 <script src="{% static 'educations/magnetism.js' %}?v=2" defer></script>
-<script src="{% static 'educations/virtual_labs.js' %}?v=26" defer></script>
+<script src="{% static 'educations/magnetic_poles_model.js' %}?v=2" defer></script>
+<script src="{% static 'educations/magnetic_poles.js' %}?v=3" defer></script>
+<script src="{% static 'educations/virtual_labs.js' %}?v=28" defer></script>
 <script src="{% static 'educations/commercial_indicators.js' %}?v=5" defer></script>
 <script src="{% static 'educations/evaporation.js' %}?v=3" defer></script>
-<script src="{% static 'educations/separation_lab.js' %}?v=9" defer></script>
+<script src="{% static 'educations/separation_lab.js' %}?v=10" defer></script>
+<script src="{% static 'educations/simple_distillation_model.js' %}?v=6" defer></script>
+<script src="{% static 'educations/simple_distillation_art.js' %}?v=6" defer></script>
+<script src="{% static 'educations/simple_distillation.js' %}?v=6" defer></script>
 <script src="{% static 'educations/geometry_model.js' %}?v=2" defer></script>
-<script src="{% static 'educations/geometry_workspace.js' %}?v=2" defer></script>
+<script src="{% static 'educations/geometry_workspace.js' %}?v=3" defer></script>
 <script src="{% static 'educations/capacity_model.js' %}?v=1" defer></script>
-<script src="{% static 'educations/capacity_workspace.js' %}?v=1" defer></script>
-<script src="{% static 'educations/mathematics.js' %}?v=3" defer></script>
+<script src="{% static 'educations/capacity_workspace.js' %}?v=2" defer></script>
+<script src="{% static 'educations/mathematics.js' %}?v=4" defer></script>
 {% endblock %}

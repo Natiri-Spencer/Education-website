@@ -1,0 +1,49 @@
+.sd-activity[hidden]{display:none!important}
+[data-simple-distillation=true] .mixture-simulation-main{display:contents}
+[data-simple-distillation=true] :is(.mixture-step-card,.mixture-simulation-heading,.mixture-progress-track,.mixture-simulation-columns,.mixture-workbench-label,.mixture-apparatus-shelf,#mixture-live-feedback,.evap-procedure,#sep-procedure,#evaporation-activity,#separation-activity){display:none!important}
+[data-simple-distillation=true] .sd-activity{display:grid;grid-column:2/4;grid-template-columns:minmax(0,1fr) 280px;background:#102036;color:#e5f1ff;min-width:0}
+.sd-work,.sd-shelf{padding:1rem;min-width:0}.sd-shelf{background:#192a42}
+.sd-work h2,.sd-work h3,.sd-shelf h3{color:#e5f1ff}
+.sd-work label{display:block;margin:.5rem 0 .25rem}
+.sd-work textarea,.sd-work input[type=number],.sd-work select{width:100%;padding:.5rem;background:#142c40;color:#fff;border:1px solid #8da7b8;border-radius:5px;font:inherit}
+.sd-toolbar,.sd-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.sd-toolbar input{max-width:100px}
+.sd-activity button{padding:.55rem;border:1px solid #7994a9;border-radius:6px;background:#26465e;color:#fff;min-height:44px;cursor:pointer}
+.sd-activity button:disabled{opacity:.5;cursor:default}
+.sd-activity :is(button,textarea,select,input):focus-visible{outline:3px solid #b5ed61;outline-offset:2px}
+#sd-feedback,#sd-observe{padding:.7rem;background:#1d3b4e;border-left:3px solid #b5ed61}
+.sd-bench{position:relative;background:repeating-linear-gradient(90deg,#102036 0 59px,#223c52 60px 61px);border:1px solid #7994a9;border-radius:8px}
+#sd-canvas{width:100%;height:auto;display:block}
+#sd-targets button{position:absolute;transform:translate(-50%,-50%);font-size:.7rem;min-height:32px;max-width:100px;padding:.2rem .4rem;background:#17354ce8;border:1px dashed #94b9ca}
+#sd-targets .sd-next{border:2px solid #b5ed61}
+#sd-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#sd-items button{display:grid;justify-items:center;font-size:.78rem;touch-action:none}
+#sd-items canvas{width:100%;max-width:100px;height:auto;pointer-events:none}
+#sd-items [aria-pressed=true]{outline:3px solid #b5ed61}
+.sd-ghost{position:fixed;pointer-events:none;z-index:10000;background:#b5ed61;color:#102036;padding:.5rem;border-radius:6px;transform:translate(-50%,-130%)}
+.sd-work table{width:100%;border-collapse:collapse}.sd-work td,.sd-work th{padding:.6rem;border:1px solid #4a657b;white-space:pre-wrap}
+@media(max-width:1000px){[data-simple-distillation=true] .sd-activity{grid-template-columns:minmax(0,1fr)}#sd-items{grid-template-columns:repeat(4,minmax(0,1fr))}.sd-shelf{grid-row:1}}
+@media(max-width:600px){[data-simple-distillation=true] .sd-activity{grid-column:1/-1}#sd-targets button{font-size:.6rem;min-height:28px;padding:1px;max-width:62px}.sd-work,.sd-shelf{padding:.6rem}}
+
+#sd-procedure{padding-left:1.4rem;font-size:.8rem;line-height:1.5}
+#sd-procedure li{padding:.35rem}
+#sd-procedure .sd-current{background:#b5ed61;color:#102036;border-radius:4px;font-weight:bold}
+#sd-procedure[hidden]{display:none!important}
+.sd-activity[data-assembled=true][data-selected=false] #sd-targets button:not(:hover):not(:focus-visible){opacity:.15}
+
+.sd-water-return{position:fixed;z-index:10000;pointer-events:none;width:100px;height:80px}
+.sd-water-return canvas{width:100%;height:100%;filter:drop-shadow(0 2px 3px #0008)}
+
+#sd-targets .sd-bench-tool{touch-action:none;cursor:grab;background:#315d70;border:2px solid #b5ed61;z-index:2}
+#sd-targets .sd-bench-tool[hidden]{display:none!important}
+#sd-procedure .sd-procedure-help{list-style:none;margin-left:-1rem;padding:.5rem 0;color:#d1e5f1}
+
+/* Keep placement controls clear while assembling; present an uncluttered final diagram. */
+.sd-bench{overflow:hidden;background:#102a3e;box-shadow:inset 0 1px #ffffff0d,0 10px 30px #03132133}
+#sd-targets button{border-color:#7698a9;background:#17354cf2;border-radius:7px;box-shadow:0 2px 5px #04111e44}
+#sd-targets button.sd-next{background:#294d53;border-color:#b5ed61;box-shadow:0 0 0 3px #b5ed6118}
+.sd-activity[data-assembled=true][data-selected=false] #sd-targets button:not(:hover):not(:focus-visible){opacity:0}
+.sd-activity[data-assembled=true] #sd-targets button:hover{opacity:.9}
+#sd-items button{background:linear-gradient(145deg,#294b60,#1a354b);border-color:#527489;box-shadow:0 3px 8px #06172633;transition:border-color .15s,background .15s}
+#sd-items button:hover:not(:disabled){border-color:#98cfda;background:linear-gradient(145deg,#345e70,#23465d)}
+#sd-items canvas{filter:drop-shadow(0 3px 2px #03182555)}
+@media(prefers-reduced-motion:reduce){#sd-items button{transition:none}}

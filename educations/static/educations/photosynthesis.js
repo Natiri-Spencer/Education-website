@@ -61,7 +61,7 @@
         const b=button(title,()=>selectTab(id));b.id='photo-tab-'+id;b.className='';b.dataset.tab=id;b.setAttribute('role','tab');b.setAttribute('aria-controls','photo-panel');b.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();selectTab(tabs[next][0]);el('tabs').children[next].focus();});el('tabs').append(b);
     });
     document.querySelectorAll('[data-photo-open]').forEach(b=>b.addEventListener('click',()=>{
-        document.getElementById('g9-overview').hidden=true;document.getElementById('g9-notebooks').hidden=true;el('lesson').hidden=false;selectTab('introduction');el('lesson-title').focus();
+        document.getElementById('g9-overview').hidden=false;document.getElementById('g9-notebooks').hidden=true;el('lesson').hidden=true;openLab();
     }));
     function stopFrame() {if(frame!==null)cancelAnimationFrame(frame);frame=null;}
     function draw() {el('drawing').innerHTML=window.PhotosynthesisVisuals.scene(state);el('progress').value=state.progress;}
@@ -124,7 +124,7 @@
     function closeLab() {
         if(state.running){state.paused=true;stopFrame();}
         if(document.fullscreenElement===el('lab'))document.exitFullscreen()?.catch(()=>{});
-        el('lab').hidden=true;document.getElementById('g9-dashboard').inert=false;document.querySelector('#grade9-page > .virtual-labs-brand').inert=false;document.body.classList.remove('photo-lab-open');selectTab('procedure');el('lesson-title').focus();
+        el('lab').hidden=true;document.getElementById('g9-dashboard').inert=false;document.querySelector('#grade9-page > .virtual-labs-brand').inert=false;document.body.classList.remove('photo-lab-open');el('lesson').hidden=true;document.getElementById('g9-overview').hidden=false;document.querySelector('[data-photo-open]')?.focus();
     }
     for(const area of ['exposed','covered'])el('predict-'+area).addEventListener('change',()=>{state.predictions[area]=el('predict-'+area).value;render();});
     el('action').addEventListener('click',advance);

@@ -1,0 +1,49 @@
+<section id="magnetic-poles-app" class="lab-app mag-app" hidden aria-label="Demonstrating magnetic poles">
+<header class="mag-header"><strong>MAGNETISM · GRADE 7</strong><div><button id="mp-back" type="button">Back to magnetism</button><button id="mp-labs" type="button">Back to labs</button></div></header>
+<div class="mp-layout">
+<aside class="mag-procedure">
+<h2>Demonstrating magnetic poles</h2>
+<ol id="mp-steps">
+<li>Predict where the filings will gather most densely.</li>
+<li>Drag the piece of paper onto the bench.</li>
+<li>Drag the iron filings shaker onto the paper to sprinkle the filings evenly.</li>
+<li>Lastly, slide the bar magnet underneath the paper. Watch the filings gather most densely near both poles. Pause or tap the paper to inspect the pattern.</li>
+<li>Compare both ends with the middle. Record your observation and explain it.</li>
+<li>Turn the magnet and repeat to test your conclusion.</li>
+</ol>
+<p>Drag each item from the shelf directly onto the workbench. You can also select an item, then tap the bench or focus it and press Enter.</p>
+<details><summary>About the experiment</summary><p>The paper keeps the filings above the magnet. The filings align and gather most densely near its poles. This animation exaggerates movement to make the pattern visible. Its particles and timing are illustrative.</p><p>For a classroom experiment, a teacher should handle loose filings and keep them away from eyes.</p><a href="https://spark.iop.org/magnetic-fields-due-arrangements-magnets">Institute of Physics reference</a></details>
+</aside>
+<main class="mag-main mp-main">
+<div class="mag-toolbar"><h2>Investigate the two ends</h2><button type="button" id="mp-reset">Reset apparatus</button></div>
+<label for="mp-prediction">My prediction — where will the filings gather most densely?</label>
+<select id="mp-prediction" disabled><option value="">Choose...</option><option value="ends">Near both ends</option><option value="middle">Near the middle</option><option value="even">Evenly everywhere</option></select>
+<p id="mp-status" role="status">Place the paper, add iron filings, then slide the magnet underneath.</p>
+<div class="mp-bench" id="mp-bench">
+<canvas id="mp-canvas" width="1280" height="760" role="button" tabindex="0" aria-label="Workbench. Select apparatus, then press Enter or tap here to place it."></canvas>
+<p id="mp-observation" class="mag-observation" aria-live="polite"></p>
+<div class="mp-placement" role="group" aria-label="Bench placement controls">
+<button type="button" data-mp-place="magnet">Slide magnet under paper</button><button type="button" data-mp-place="paper">Place paper on bench</button><button type="button" data-mp-place="filings">Add iron filings to paper</button>
+</div></div>
+
+<div class="mp-actions">
+<button type="button" id="mp-sprinkle" disabled>Spread filings again</button><button type="button" id="mp-tap" disabled>Tap paper and repeat</button><button type="button" id="mp-pause" disabled>Pause</button><button type="button" id="mp-turn" disabled>Turn magnet and repeat</button>
+</div>
+<label><input type="checkbox" id="mp-still"> Show the settled pattern without motion</label>
+
+<section class="mag-notebook">
+<h3>My investigation notebook</h3>
+<label for="mp-answer">Where did you observe the most filings?</label>
+<select id="mp-answer" disabled><option value="">Choose...</option><option value="ends">Near both ends</option><option value="middle">Near the middle</option><option value="even">Evenly everywhere</option></select>
+<label for="mp-conclusion">What does your observation suggest about the strength of the magnet at its poles?</label>
+<textarea id="mp-conclusion" rows="3" maxlength="1000"></textarea>
+<button type="button" id="mp-record" disabled>Record &amp; check</button><p id="mp-mark" role="status"></p>
+<div class="table-responsive"><table><thead><tr><th>Test</th><th>My answers</th><th>Practice check</th></tr></thead><tbody id="mp-log"></tbody></table></div>
+</section>
+</main>
+<aside class="mag-shelf"><h3>APPARATUS SHELF</h3><div id="mp-shelf">
+<button type="button" data-mp-item="paper" draggable="true"><span class="mp-mini-paper" aria-hidden="true"></span>Piece of paper</button>
+<button type="button" data-mp-item="filings" draggable="true"><span class="mp-mini-shaker" aria-hidden="true">Fe</span>Iron filings shaker</button>
+<button type="button" data-mp-item="magnet" draggable="true"><span class="mp-mini-magnet" aria-hidden="true">N　 S</span>Bar magnet</button>
+</div><p id="mp-selected" role="status">Drag apparatus directly onto the workbench, or select an item and tap the bench.</p><p>Red identifies N and blue identifies S. Both poles attract iron filings.</p></aside>
+</div></section>

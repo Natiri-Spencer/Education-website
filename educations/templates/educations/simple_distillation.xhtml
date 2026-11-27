@@ -1,0 +1,25 @@
+<section id="simple-distillation-activity" class="sd-activity" hidden aria-label="Simple distillation of salt water">
+<div class="sd-work">
+<h2>Simple distillation — salt and water</h2>
+<p>Prepare a salt solution, assemble the equipment and recover water by condensation.</p>
+<label for="sd-prediction">My prediction — what will collect in the conical flask, and what will remain?</label>
+<textarea id="sd-prediction" maxlength="1200" rows="2" disabled></textarea>
+<div class="sd-toolbar"><label for="sd-volume">Water to measure (mL) <input id="sd-volume" type="number" min="50" max="80" value="50"></label><button type="button" id="sd-reset">Reset apparatus</button></div>
+<p id="sd-feedback" role="status"></p>
+<div id="sd-bench" class="sd-bench"><canvas id="sd-canvas" width="1800" height="1100" aria-hidden="true"></canvas><div id="sd-targets" role="group" aria-label="Apparatus placement and connection points"></div></div>
+<p id="sd-observe" aria-live="polite">The workbench is empty. Prepare your solution first.</p>
+<div class="sd-actions"><button type="button" id="sd-inlet">Connect supply hose</button><button type="button" id="sd-outlet">Connect drain hose</button><button type="button" id="sd-pause" disabled>Pause heating</button><button type="button" id="sd-stop" disabled>Switch off and cool</button></div>
+<p id="sd-reading" role="status"></p>
+<label><input type="checkbox" id="sd-still"> Reduce movement</label>
+<h3>My practical notebook</h3>
+<label for="sd-observation">My observation</label><textarea id="sd-observation" rows="2" maxlength="1200"></textarea>
+<p>Select one answer for each question about the apparatus and a real-life use of simple distillation.</p>
+<div id="sd-questions"></div>
+<label for="sd-explanation">Additional notes (optional)</label><textarea id="sd-explanation" rows="3" maxlength="1200"></textarea>
+<button type="button" id="sd-record" disabled>Record &amp; check</button><p id="sd-mark" role="status"></p>
+<div class="table-responsive"><table><thead><tr><th>Stage</th><th>My answers</th><th>Practice check</th></tr></thead><tbody id="sd-log"></tbody></table></div>
+</div>
+<aside class="sd-shelf"><h3>APPARATUS SHELF</h3><p>Drag new apparatus from this shelf onto its labelled bench point. To pour prepared water or solution, or transfer salt, drag the highlighted handle on the bench. You can also select a tool or handle, then tap its receiving point.</p><p id="sd-selected" role="status">Choose apparatus from the shelf.</p><div id="sd-items"></div>
+<details><summary>Model and safe setup</summary><p>The retort stand includes a heatproof support, mat and clamps. Boiling chips are included in the flask. Cooling hoses come with the condenser. Its lower port connects to a water supply and its upper port to a drain. Cooling water stays separate from the distillate.</p><p>The receiver is open. Heating stops before the flask runs dry. Salt remains dissolved in the concentrated solution in the flask. Recovering dry salt would need a separate evaporation step. The vapour reading is approximately 100 °C at normal atmospheric pressure. Liquids are tinted blue for visibility. Time is accelerated and volumes are illustrative.</p><a href="https://edu.rsc.org/separating-mixtures/simple-distillation-practical-videos-14-16-years/4018538.article">Royal Society of Chemistry reference</a></details>
+</aside>
+</section>
