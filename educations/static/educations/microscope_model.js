@@ -24,13 +24,16 @@
         for(const part of parts){const p=value?.[part.id];if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))result[part.id]=clamp(part.id,p);}
         return result;
     }
+    function isFitted(id,positions){
+        const part=item[id],p=positions[id],base=positions.base;
+        return !!(part&&p&&base&&Math.hypot(p.x-part.x-base.x+item.base.x,p.y-part.y-base.y+item.base.y)<=part.tolerance);
+    }
     function inspect(positions){
         const base=positions.base;
         if(!base)return {passed:false,score:0,total:parts.length};
-        const dx=base.x-item.base.x,dy=base.y-item.base.y;
-        const score=parts.filter(part=>{const p=positions[part.id];return p&&Math.hypot(p.x-part.x-dx,p.y-part.y-dy)<=part.tolerance;}).length;
+        const score=parts.filter(part=>isFitted(part.id,positions)).length;
         return {passed:score===parts.length,score,total:parts.length};
     }
-    const api={parts,item,clamp,restore,inspect};
+    const api={parts,item,clamp,restore,isFitted,inspect};
     if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.MicroscopeModel=api;
 })(typeof window==='undefined'?globalThis:window);

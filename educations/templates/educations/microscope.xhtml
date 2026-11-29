@@ -9,11 +9,11 @@
 <nav class="micro-steps" aria-label="Your investigation"><span><b>01</b> Choose your parts</span><span><b>02</b> Build independently</span><span><b>03</b> Check and revise</span><span><b>04</b> Observe and record</span></nav>
 <div class="micro-layout science-lab-layout"><aside class="science-lab-procedure"><p class="micro-eyebrow">YOUR INVESTIGATION</p><details open class="micro-procedure" id="micro-procedure">
 <summary>Procedure: build your microscope</summary>
-<p>Use this working order to organise your assembly. Decide the position of every part yourself. Parts do not snap into place. “On bench” means a part has been placed, not that its position is correct.</p>
+<p>Place the base anywhere on the bench, then fit the other parts relative to it. A click and a Correctly fitted status confirm each correct placement. Adjust position means a part still needs moving. Moving the base changes where the other parts fit.</p>
 <ol id="micro-build-steps"></ol>
 <ol start="13" class="micro-finish-steps">
 <li>Arrange the placed parts into one microscope. Drag a part on the bench to move it, or choose its name in <strong>Select a part to move</strong> and use the arrow controls. Use <strong>View</strong> to enlarge the bench. Scroll the enlarged bench to reach other areas.</li>
-<li>Once all 12 parts are on the bench, select <strong>Check my model</strong>. Read the overall result. Move any parts you want to revise, then check again. <strong>Undo</strong> reverses your last change; <strong>Return selected part</strong> puts that part back in the tray.</li>
+<li>Once all 12 parts are on the bench, select <strong>Check my model</strong>. Review the fitted statuses and the overall result. Move any parts you want to revise, then check again. <strong>Undo</strong> reverses your last change; <strong>Return selected part</strong> puts that part back in the tray.</li>
 <li>After a successful check, select <strong>Trace the light path</strong> and observe the route. Select <strong>Hide light path</strong> to hide it again. Changing the model requires another successful check before tracing.</li>
 <li>Write <strong>My observation</strong> and <strong>My explanation</strong> in the practical notebook, then select <strong>Save to practical notebook</strong>. Your saved record is also available in Grade 7 <strong>My lab notebooks</strong>.</li>
 </ol>
@@ -21,14 +21,14 @@
 </details></aside>
 <main class="micro-work science-lab-main">
 <div class="micro-work-heading"><div><p>YOUR WORKSPACE</p><h2>Assembly bench</h2></div><span id="micro-count">0 / 12 parts placed</span></div>
-<p class="micro-directions">Drag parts from the tray onto the blank bench. Arrange and move them yourself, then check your completed model.</p>
+<p class="micro-directions">Place the base first, then arrange the other parts around it. Once the arm fits, align the stage's right edge with the marked bracket on the arm and follow the dashed line. A click confirms a correct fit.</p>
 
 <div class="micro-toolbar"><label for="micro-zoom">View <select id="micro-zoom"><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label><button type="button" id="micro-undo">Undo</button><button type="button" id="micro-return">Return selected part</button><button type="button" id="micro-reset">Restart build</button></div>
 <div class="micro-viewport" id="micro-viewport"><svg id="micro-board" viewBox="0 0 800 560" role="group" tabindex="0" aria-label="Blank assembly bench. Select a part, then tap any position to place it. Press Enter to place at the centre; move a selected part with arrow keys."><defs></defs></svg></div>
 <div class="micro-edit"><label for="micro-selection">Select a part to move <select id="micro-selection"><option value="">Choose a part...</option></select></label><div class="micro-nudge" role="group" aria-label="Move selected part"><button type="button" data-micro-move="-5,0" aria-label="Move left">←</button><button type="button" data-micro-move="0,-5" aria-label="Move up">↑</button><button type="button" data-micro-move="0,5" aria-label="Move down">↓</button><button type="button" data-micro-move="5,0" aria-label="Move right">→</button></div></div>
 <div class="micro-checkbar"><button type="button" id="micro-check">Check my model</button><button type="button" id="micro-light" disabled>Trace the light path</button></div>
 <p id="micro-feedback" role="status">The bench is yours. Choose where each part belongs.</p><p id="micro-storage" role="status"></p>
-<details class="micro-controls"><summary>Mouse, touch and keyboard controls</summary><p>Drag a part from the tray, or select it and tap a bench position. Drag a placed part to move it. You can also select its name and use the arrow buttons or keyboard arrow keys. Use the larger views and scroll the bench for precise adjustments. Undo reverses your last change; returning or restarting keeps saved notebook entries.</p><p>This challenge has no ghost outlines, destination markers, automatic snapping, hint buttons or completed reference image. Checking reports an overall result; it does not move the pieces for you.</p></details>
+<details class="micro-controls"><summary>Mouse, touch and keyboard controls</summary><p>Drag a part from the tray, or select it and tap a bench position. Drag a placed part to move it. You can also select its name and use the arrow buttons or keyboard arrow keys. Use the larger views and scroll the bench for precise adjustments. Undo reverses your last change; returning or restarting keeps saved notebook entries.</p><p>A marked bracket and dashed guide show where to fit the stage after the arm is correctly positioned. The guide disappears when the stage fits. Each placement gives sound and written feedback. Checking also reports an overall result; it does not move the pieces for you.</p></details>
 <section class="micro-notebook"><div><p>REFLECT ON YOUR BUILD</p><h2>My practical notebook</h2><p>Record what you changed and what you observed. Assembly marks are practice checks.</p></div><div><label for="micro-observation">My observation</label><textarea id="micro-observation" maxlength="1200" rows="3" placeholder="What did you notice while assembling and checking your model?"></textarea><label for="micro-explanation">My explanation</label><textarea id="micro-explanation" maxlength="1200" rows="3" placeholder="Explain what the eyepiece, objectives and stage do."></textarea><button type="button" id="micro-save">Save to practical notebook</button><p id="micro-save-status" role="status"></p></div><div class="micro-log table-responsive"><table><thead><tr><th>Investigation</th><th>My notes</th><th>Practice check</th></tr></thead><tbody id="micro-log"></tbody></table></div></section></main>
 <aside class="micro-tray science-lab-shelf"><div class="micro-tray-heading"><div><p>COMPONENT LIBRARY</p><h2>Parts tray</h2></div><span id="micro-remaining">12 available</span></div><p id="micro-selected" role="status">Choose a part to begin.</p><div id="micro-parts"></div></aside>
 </div>
@@ -38,7 +38,7 @@
 {% endblock %}
 {% block extra_scripts %}
 <script src="{% static 'educations/lab_notebook_store.js' %}?v=10" defer></script>
-<script src="{% static 'educations/microscope_model.js' %}?v=1" defer></script>
+<script src="{% static 'educations/microscope_model.js' %}?v=2" defer></script>
 <script src="{% static 'educations/microscope_art.js' %}?v=1" defer></script>
-<script src="{% static 'educations/microscope.js' %}?v=2" defer></script>
+<script src="{% static 'educations/microscope.js' %}?v=4" defer></script>
 {% endblock %}

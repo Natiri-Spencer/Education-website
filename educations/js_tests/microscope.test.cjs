@@ -1,6 +1,24 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const m=require('../static/educations/microscope_model.js');
 const complete=(dx=0,dy=0)=>Object.fromEntries(m.parts.map(p=>[p.id,{x:p.x+dx,y:p.y+dy}]));
+test('individual fits use the base reference and the same tolerances as the final check',()=>{
+ assert.equal(m.isFitted('arm',{arm:{x:465,y:300}}),false);
+ for(const [dx,dy] of [[0,0],[90,25],[-60,-20]]){
+  const positions=complete(dx,dy);
+  for(const part of m.parts){
+   assert.equal(m.isFitted(part.id,positions),true);
+   if(part.id==='base')continue;
+   positions[part.id].x+=part.tolerance;
+   assert.equal(m.isFitted(part.id,positions),true);
+   positions[part.id].x+=.1;
+   assert.equal(m.isFitted(part.id,positions),false);
+   assert.equal(m.inspect(positions).score,11);
+   positions[part.id]={x:part.x+dx,y:part.y+dy};
+  }
+  positions.base.x+=100;
+  assert.equal(m.isFitted('arm',positions),false);
+ }
+});
 test('all twelve separately modelled microscope parts fit without a fixed bench destination',()=>{
  assert.equal(m.parts.length,12);assert.equal(new Set(m.parts.map(p=>p.id)).size,12);
  for(const [x,y] of [[0,0],[90,25],[-60,-20]])assert.deepEqual(m.inspect(complete(x,y)),{passed:true,score:12,total:12});
