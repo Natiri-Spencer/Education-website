@@ -2,6 +2,25 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const model=require('../static/educations/photosynthesis_model.js');
 
+test('ethanol is blocked until the learner extinguishes the Bunsen burner',()=>{
+    const s=model.createState();s.predictions={exposed:'blue',covered:'brown'};
+    for(let i=0;i<5;i++){
+        if(i)model.prepareNext(s);
+        model.missing(s).forEach(id=>model.place(s,id));
+        assert.equal(model.start(s),true);model.tick(s,100000);
+    }
+    assert.equal(s.burnerOn,true);
+    model.prepareNext(s);
+    assert.equal(model.place(s,'ethanol'),false);
+    model.place(s,'bath');
+    assert.equal(model.start(s),false);
+    assert.equal(model.extinguish(s),true);
+    assert.equal(model.place(s,'ethanol'),true);
+    assert.equal(model.start(s),true);
+    model.tick(s,100000);
+    assert.equal(s.burnerOn,false);
+});
+
 test('a prediction and the required apparatus are needed before each stage',()=>{
     const s=model.createState();
     assert.equal(model.start(s),false);
@@ -24,6 +43,7 @@ test('the learner must complete the starch-test sequence before recording result
     const s=model.createState();s.predictions={exposed:'brown',covered:'blue'};
     for(let i=0;i<model.steps.length;i++){
         if(i)assert.equal(model.prepareNext(s),true);
+        if(i===5)assert.equal(model.extinguish(s),true);
         for(const id of model.steps[i].items)s.placed.add(id);
         assert.equal(model.complete(s),false);
         assert.equal(model.start(s),true);
@@ -61,6 +81,7 @@ test('apparatus selection is restricted to the displayed procedure step, includi
     for(let i=1;i<7;i++){
         assert.equal(model.prepareNext(s),true);
         assert.equal(model.currentIndex(s),i);
+        if(i===5)assert.equal(model.extinguish(s),true);
         for(const id of model.missing(s))assert.equal(model.place(s,id),true);
         if(i===6){assert.equal(s.placed.has('tile'),true);assert.equal(model.canPlace(s,'tile'),false);assert.deepEqual(model.missing(s),[]);}
         assert.equal(model.start(s),true);model.tick(s,100000);

@@ -10,6 +10,7 @@ from .curriculum_lessons import reproductive_system_lesson, reproductive_system_
 app_name = 'educations'
 
 urlpatterns = [
+    path('grade-8/integrated-science/mixtures-elements-and-compounds/temporary-chemical-changes/', TemplateView.as_view(template_name='educations/copper_sulphate.xhtml'), name='copper_sulphate_lab'),
     path('grade-8/integrated-science/mixtures-elements-and-compounds/structure-of-an-atom/', TemplateView.as_view(template_name='educations/atom_builder.xhtml'), name='atom_builder_lab'),
     path('grade-9/integrated-science/force-and-energy/slinky-waves/', TemplateView.as_view(template_name='educations/slinky_waves.xhtml'), name='slinky_waves_lab'),
     path('grade-9/integrated-science/force-and-energy/curved-mirrors/convex-image-formation/', TemplateView.as_view(template_name='educations/convex_images.xhtml'), name='convex_images_lab'),

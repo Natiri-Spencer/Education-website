@@ -19,3 +19,5 @@
 #g8-drawing .g8-diffusion-scene text{fill:#213a58;stroke:none;font-family:system-ui,sans-serif}
 
 #g8-atom-link{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .7rem;border:1px solid #87aaba;border-radius:7px;color:#c7f3e6;font-size:.8rem;text-decoration:none}#g8-atom-link[hidden]{display:none}
+
+#g8-copper-link{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .7rem;border:1px solid #87aaba;border-radius:7px;color:#c7f3e6;font-size:.8rem;text-decoration:none}#g8-copper-link[hidden]{display:none}

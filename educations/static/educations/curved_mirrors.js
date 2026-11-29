@@ -78,9 +78,8 @@
  };
  get('mean').onclick=()=>{const value=model.mean(records);get('mean-result').textContent=value===null?'Record three trials before calculating the mean.':'Mean estimated focal length of the last three trials: '+value.toFixed(1)+' cm. A distant-object image forms close to the focus, so this is an estimate.';};
  get('download').onclick=()=>{
-  const safe=value=>{let text=String(value??'');if(/^[=+@\-\t\r]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};
   const rows=[['Trial','Object','Mirror pole (cm)','Screen (cm)','Estimated focal length (cm)','Prediction','Observation','Explanation choice','Practice feedback'],...records.map((r,i)=>[i+1,r.object,r.pole,r.screen,r.estimate,r.prediction,r.observation,r.reason,r.feedback])];
-  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='grade-9-curved-mirrors-notebook.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  return window.NotebookPDF.download('Grade 9 - Curved mirrors',rows,'grade-9-curved-mirrors-notebook.pdf');
  };
  get('reset').onclick=()=>{if(!confirm('Reset the apparatus? Recorded notebook trials will be kept.'))return;state=model.create();selected=null;drag=null;for(const id of ['prediction','observation'])get(id).value='';for(const elementId of Object.values(fieldIds))get(elementId).value='';get('object').value=state.object;get('feedback').textContent='';get('mean-result').textContent='';persist();render();};
  log();render();
