@@ -1,27 +1,28 @@
 {% extends "educations/base.xhtml" %}
 {% load static %}
 {% block title %}{% block lab_title %}Human Skin{% endblock %} | CBE STEM ACADEMY{% endblock %}
-{% block body_class %}human-skin-page{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'educations/human_skin.css' %}">{% endblock %}
+{% block body_class %}human-skin-page science-lab-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'educations/human_skin.css' %}"><link rel="stylesheet" href="{% static 'educations/science_lab_theme.css' %}?v=1">{% endblock %}
 {% block content %}
-<div class="skin-lab" id="skin-lab" data-activity="{% block lab_activity %}human-skin{% endblock %}">
+<div class="skin-lab science-lab" id="skin-lab" data-activity="{% block lab_activity %}human-skin{% endblock %}">
   <a class="skin-back" href="{% url 'virtual_labs_grade' grade=7 %}#living-things-environment-heading">← Grade 7 virtual labs</a>
-  <header class="skin-intro">
+  <header class="skin-intro science-lab-header">
     <p class="skin-context">Grade 7 · Integrated Science · Living Things and Environment</p>
     <h1>{% block lab_name %}Human Skin{% endblock %}</h1>
     <p>{% block lab_intro %}Assemble a cutaway of hair-bearing skin. Then test the route sweat takes to reach the surface.{% endblock %}</p>
   </header>
-  <nav aria-label="Lab procedure"><ol class="skin-procedure">
-    <li>Predict the route</li><li>Place the parts</li><li>Check and revise</li><li>Trace and explain</li>
-  </ol></nav>
+
   <section class="skin-panel skin-predict" aria-labelledby="skin-predict-title">
     <h2 id="skin-predict-title">Predict</h2>
     <label for="skin-prediction">{% block lab_prediction %}Where is sweat made, and how does it reach the surface?{% endblock %}</label>
     <textarea id="skin-prediction" rows="2" maxlength="800" disabled></textarea>
     <button type="button" id="skin-start" disabled>Start building</button><p id="skin-storage-status" role="status"></p>
   </section>
-  <section class="skin-workspace" id="skin-workspace" hidden>
-    <div class="skin-panel skin-board">
+  <section class="skin-workspace science-lab-layout" id="skin-workspace" hidden>
+    <aside class="science-lab-procedure"><h2>Your investigation</h2><ol class="skin-procedure">
+    <li>Predict the route</li><li>Place the parts</li><li>Check and revise</li><li>Trace and explain</li>
+  </ol></aside>
+<div class="skin-panel skin-board science-lab-main">
       <div class="skin-board-heading">
         <h2 id="skin-challenge">{% block lab_challenge %}Build the skin and sweat pathway{% endblock %}</h2>
         <span id="skin-count"></span>
@@ -45,7 +46,7 @@
       <label class="skin-motion"><input id="skin-still" type="checkbox"> {% block lab_motion %}Show sweat trace as text{% endblock %}</label>
       <div class="skin-feedback" id="skin-feedback" role="status" aria-atomic="true"></div>
     </div>
-    <aside class="skin-panel skin-tray">
+    <aside class="skin-panel skin-tray science-lab-shelf">
       <h2>Parts tray</h2>
       <p id="skin-selected" role="status">Choose a model to begin.</p>
       <div id="skin-parts" class="skin-parts"></div>
