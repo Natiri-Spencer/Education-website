@@ -6,7 +6,10 @@
 - **Grade 7 > Scientific Investigation > Microscope Assembly Guide:** a three-minute animation includes narration, English captions, a transcript and a link to the 12-part microscope builder. Its public media assets are included in portable Docker deployment.
 - Cell notebook drafts, captured views and comparison history use independent account-scoped storage keys, appear in the Grade 8 notebook hub and export as a JSON backup. Existing osmosis, diffusion and other practicals remain available. Both microscope activities support learner-paced work; the cell lab includes touch and keyboard alternatives.
 
-Validation: **357 JavaScript tests** passed, along with **five focused Django microscope tests**. The complete Django regression suite previously passed **140 tests** for these additions. Desktop and phone checks passed dragging, slide loading, focus, comparisons, saving, recovery and export. Production static asset collection passed. Teacher content approval remains part of launch preparation.
+- **Grade 8 cell model builders:** separate plant and animal experiments use the skin lab's plan, assemble, check and revise pattern. Learners drag individually illustrated parts onto numbered attachment points, undo placements and return parts to the shelf. Dragging near the screen edges scrolls the page to reach off-screen targets. The plant model contains wall, membrane, cytoplasm, chloroplasts, nucleus, mitochondria and a large central vacuole; the animal model contains membrane, cytoplasm, nucleus and mitochondria. Each correctly checked model unlocks recording of four-choice labelling questions (seven plant labels and four animal labels). Written plans, observations, incorrect and corrected attempts, account-scoped drafts, JSON backups and Grade 8 notebook entries are preserved independently under `grade8-plant-cell-builder-v1[-draft]` and `grade8-animal-cell-builder-v1[-draft]`. These are simplified, enlarged teaching models with illustrative colours, not microscope photographs.
+
+Validation: **366 JavaScript tests** and the complete **142-test Django regression suite** passed. Desktop and phone checks passed dragging, slide loading, focus, comparisons, saving, recovery and export. Production static asset collection passed. Teacher content approval remains part of launch preparation.
+
 
 
 ## Deployment preparation
