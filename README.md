@@ -1,5 +1,14 @@
 # CBE STEM ACADEMY
 
+## Latest classroom updates ? 30 November 2026
+
+- **Grade 8 ? Living Things and Its Environment ? Plant and animal cells:** drag the microscope and prepared slides to the bench, load one slide at a time, switch on the light and focus at 40??400?. Explore the naturalistic cell structures, save observations and complete five multiple-choice comparison questions. These are enhanced teaching illustrations. Focused images have no residual blur; highlights identify parts without replacing specimen colours.
+- **Grade 7 ? Scientific Investigation ? Microscope Assembly Guide:** a three-minute animation includes narration, English captions, a transcript and a link to the 12-part microscope builder. Its public media assets are included in portable Docker deployment.
+- Cell notebook drafts, captured views and comparison history use independent account-scoped storage keys, appear in the Grade 8 notebook hub and export as a JSON backup. Existing osmosis, diffusion and other practicals remain available. Both microscope activities support learner-paced work; the cell lab includes touch and keyboard alternatives.
+
+Validation: **357 JavaScript tests** passed, along with **five focused Django microscope tests**. The complete Django regression suite previously passed **140 tests** for these additions. Desktop and phone checks passed dragging, slide loading, focus, comparisons, saving, recovery and export. Production static asset collection passed. Teacher content approval remains part of launch preparation.
+
+
 ## Deployment preparation
 
 The portable Docker deployment is documented in [DEPLOYMENT.md](DEPLOYMENT.md). It provides HTTPS through Caddy, non-root Gunicorn, persistent PostgreSQL and uploads, shared Redis caches/request limits, readiness checks, and a private content-transfer command. The image includes the five curated Grade 7 lessons, private-work storage, consent-aware accounts, class submissions and the CPU handwriting recognizer. Ask AI has been removed. Secrets, local databases, uploads and authoring workspaces are excluded from the build. Copy `.env.production.example` to a private `.env.production` and supply the server domain and fresh secrets before launching.
@@ -232,3 +241,5 @@ Geometry activity menu: basic constructions; 60 and 30 degree angles; isosceles 
 Volume and Capacity now has a three-column workspace and six activities: cubes/cuboids, cylinders (pi = 3.142), fixed measurements, metric unit conversion, choosing measurement units, and volume versus capacity. Measurement buttons align a draggable ruler to edges. Sliders change the solids and water level; student answers are verified and recorded with corrections in separate activity notebooks. The built-in calculator parses arithmetic without evaluating code.
 
 Grade 8 Integrated Science has its own dashboard, seven lesson tabs, procedure/workbench/shelf layout and seven separate notebooks across four experiments. Oxygen is prepared with hydrogen peroxide and manganese(IV) oxide, collected over water after purging air and tested with a glowing splint. Osmosis compares raw/boiled potato cups, salt-permeable Visking tubing, a retained-solute control and tubing in potato holders. Diffusion compares potassium manganate(VII) in cool and uniformly warm still water. Elements and Compounds compares iron, sulfur, their unheated mixture and cooled iron(II) sulfide after Bunsen heating on a tripod and wire gauze. Animations are qualitative, can be paused/replayed, and respect reduced-motion preferences.
+
+Static asset packaging: vendored jsPDF and PDF.js retain their licenses; dangling debug source-map comments were removed because their optional map files are not bundled, allowing manifest collection to complete.

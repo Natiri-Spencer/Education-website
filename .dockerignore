@@ -19,6 +19,11 @@
 !models/whiteboard/metadata.json
 !models/whiteboard/MODEL_CARD.md
 !exports/
+!exports/microscope/
+!exports/microscope/microscope-assembly-grade7.mp4
+!exports/microscope/microscope-assembly.vtt
+!exports/microscope/poster.png
+!exports/microscope/transcript.txt
 !exports/female-reproductive-system/
 !exports/female-reproductive-system/assets/
 !exports/female-reproductive-system/female-reproductive-system-grade7-5min.mp4

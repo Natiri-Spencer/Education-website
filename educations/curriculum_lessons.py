@@ -8,6 +8,24 @@ from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
 
+@require_safe
+def microscope_assembly_lesson(request):
+    transcript = Path(settings.BASE_DIR) / 'exports' / 'microscope' / 'transcript.txt'
+    return render(request, 'educations/microscope_assembly_lesson.xhtml', {
+        'transcript': transcript.read_text(encoding='utf-8') if transcript.is_file() else '',
+    })
+
+
+@require_safe
+def microscope_assembly_asset(request, kind):
+    assets = {
+        'video': ('microscope-assembly-grade7.mp4', 'video/mp4'),
+        'captions': ('microscope-assembly.vtt', 'text/vtt; charset=utf-8'),
+        'poster': ('poster.png', 'image/png'),
+    }
+    return _asset_response(request, kind, Path(settings.BASE_DIR) / 'exports' / 'microscope', assets)
+
+
 FERTILIZATION_ASSETS = {
     'video': ('fertilization-grade7-5min.mp4', 'video/mp4'),
     'audio': ('narration.mp3', 'audio/mpeg'),
@@ -131,7 +149,7 @@ def reproductive_system_asset(request, system, kind):
 
 
 def _asset_response(request, kind, root, assets):
-    # Only these four lesson files are public; URL input never becomes a file path.
+    # Only allow-listed lesson files are public; URL input never becomes a file path.
     if kind not in assets:
         raise Http404
     filename, content_type = assets[kind]

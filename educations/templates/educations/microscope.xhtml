@@ -22,6 +22,7 @@
 <main class="micro-work science-lab-main">
 <div class="micro-work-heading"><div><p>YOUR WORKSPACE</p><h2>Assembly bench</h2></div><span id="micro-count">0 / 12 parts placed</span></div>
 <p class="micro-directions">Place the base first, then arrange the other parts around it. Once the arm fits, align the stage's right edge with the marked bracket on the arm and follow the dashed line. A click confirms a correct fit.</p>
+<p><a href="{% url 'educations:microscope_assembly_lesson' %}">Watch the step-by-step assembly video</a></p>
 
 <div class="micro-toolbar"><label for="micro-zoom">View <select id="micro-zoom"><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label><button type="button" id="micro-undo">Undo</button><button type="button" id="micro-return">Return selected part</button><button type="button" id="micro-reset">Restart build</button></div>
 <div class="micro-viewport" id="micro-viewport"><svg id="micro-board" viewBox="0 0 800 560" role="group" tabindex="0" aria-label="Blank assembly bench. Select a part, then tap any position to place it. Press Enter to place at the centre; move a selected part with arrow keys."><defs></defs></svg></div>

@@ -1,0 +1,43 @@
+{% extends "educations/base.xhtml" %}
+{% block title %}Microscope Assembly Guide | Grade 7 | CBE STEM ACADEMY{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <a href="{% url 'virtual_labs_grade' grade=7 %}#investigation-heading" class="text-success">&larr; Grade 7 Scientific Investigation</a>
+    <header class="my-4">
+        <p class="text-success fw-bold mb-2">SCIENTIFIC INVESTIGATION &middot; GRADE 7</p>
+        <h1>Microscope assembly guide</h1>
+        <p class="lead">Watch all 12 parts fit together. Listen to the simple instructions, pause, and try each step in the virtual lab.</p>
+        <span class="badge text-bg-success">3-minute animated guide with narration</span>
+        <span class="badge text-bg-light">English captions</span>
+    </header>
+    <div class="row g-4">
+        <section class="col-lg-8" aria-labelledby="watch-title">
+            <h2 id="watch-title" class="h4">Watch how to build the microscope</h2>
+            <video class="w-100 rounded bg-dark" style="aspect-ratio:16/9" controls playsinline preload="metadata" poster="{% url 'educations:microscope_assembly_asset' kind='poster' %}" aria-label="Step-by-step microscope assembly, with English narration and captions">
+                <source src="{% url 'educations:microscope_assembly_asset' kind='video' %}" type="video/mp4">
+                <track kind="captions" src="{% url 'educations:microscope_assembly_asset' kind='captions' %}" srclang="en" label="English" default>
+                Your browser does not support video playback. Download the video below.
+            </video>
+            <p class="mt-2"><a href="{% url 'educations:microscope_assembly_asset' kind='video' %}?download=1" download>Download the video for later</a></p>
+            <a class="btn btn-success" href="{% url 'educations:microscope_lab' %}">Try building the microscope</a>
+        </section>
+        <aside class="col-lg-4" aria-labelledby="guide-title">
+            <div class="card border-success"><div class="card-body">
+                <h2 id="guide-title" class="h4">Follow along</h2>
+                <ol>
+                    <li>Place the base, then fit the arm.</li>
+                    <li>Add the head, eyepiece, nosepiece and objective lenses.</li>
+                    <li>Fit the stage, then add the clips.</li>
+                    <li>Add the condenser, diaphragm, focus knobs and light.</li>
+                    <li>Select <strong>Check my model</strong>.</li>
+                </ol>
+                <h3 class="h5">Where does the stage go?</h3>
+                <p>Once the arm fits, find its marked bracket. Align the stage's right edge with the bracket and follow the dashed line. Keep the flat surface below the objective lenses.</p>
+                <p>Listen for a click. The status should say <strong>Correctly fitted</strong>. If it says <strong>Adjust position</strong>, move the part a little and try again.</p>
+                <p class="small text-muted mb-0">This video shows the virtual model. Use real microscopes with your teacher's guidance.</p>
+            </div></div>
+        </aside>
+    </div>
+    {% if transcript %}<details class="mt-4 border rounded p-3"><summary class="fw-bold">Read the lesson transcript</summary><div class="mt-3" style="white-space:pre-line">{{ transcript }}</div></details>{% endif %}
+</div>
+{% endblock %}

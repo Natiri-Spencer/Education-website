@@ -1,0 +1,86 @@
+[
+  {
+    "id": "intro",
+    "title": "Build a microscope",
+    "start": 0,
+    "end": 15.733333333333333
+  },
+  {
+    "id": "base",
+    "title": "1. Place the base",
+    "start": 15.733333333333333,
+    "end": 27.799999999999997
+  },
+  {
+    "id": "arm",
+    "title": "2. Fit the arm",
+    "start": 27.799999999999997,
+    "end": 39.599999999999994
+  },
+  {
+    "id": "head",
+    "title": "3. Add the head",
+    "start": 39.599999999999994,
+    "end": 50.86666666666666
+  },
+  {
+    "id": "eyepiece",
+    "title": "4. Add the eyepiece",
+    "start": 50.86666666666666,
+    "end": 59.599999999999994
+  },
+  {
+    "id": "nosepiece",
+    "title": "5. Add the nosepiece",
+    "start": 59.599999999999994,
+    "end": 69.73333333333332
+  },
+  {
+    "id": "objectives",
+    "title": "6. Add the objective lenses",
+    "start": 69.73333333333332,
+    "end": 81.6
+  },
+  {
+    "id": "stage",
+    "title": "7. Fit the stage",
+    "start": 81.6,
+    "end": 100.73333333333332
+  },
+  {
+    "id": "clips",
+    "title": "8. Add the stage clips",
+    "start": 100.73333333333332,
+    "end": 110.79999999999998
+  },
+  {
+    "id": "condenser",
+    "title": "9. Add the condenser",
+    "start": 110.79999999999998,
+    "end": 122.26666666666665
+  },
+  {
+    "id": "diaphragm",
+    "title": "10. Add the iris diaphragm",
+    "start": 122.26666666666665,
+    "end": 134.26666666666665
+  },
+  {
+    "id": "focus",
+    "title": "11. Add the focus knobs",
+    "start": 134.26666666666665,
+    "end": 144.73333333333332
+  },
+  {
+    "id": "illuminator",
+    "title": "12. Add the light",
+    "start": 144.73333333333332,
+    "end": 159.06666666666666
+  },
+  {
+    "id": "finish",
+    "title": "Check your model",
+    "start": 159.06666666666666,
+    "end": 177.86666666666667
+  }
+]

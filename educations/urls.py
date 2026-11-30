@@ -6,10 +6,12 @@ from .whiteboard_recognition import recognize_handwriting
 from . import whiteboard_offline
 from .curriculum_lessons import fertilization_lesson, fertilization_asset, pregnancy_lesson, pregnancy_asset, adolescence_lesson, adolescence_asset
 from .curriculum_lessons import reproductive_system_lesson, reproductive_system_asset
+from .curriculum_lessons import microscope_assembly_lesson, microscope_assembly_asset
 
 app_name = 'educations'
 
 urlpatterns = [
+    path('grade-8/integrated-science/living-things-and-environment/plant-and-animal-cells/', TemplateView.as_view(template_name='educations/cell_microscope.xhtml'), name='cell_microscope_lab'),
     path('grade-8/integrated-science/mixtures-elements-and-compounds/temporary-chemical-changes/', TemplateView.as_view(template_name='educations/copper_sulphate.xhtml'), name='copper_sulphate_lab'),
     path('grade-8/integrated-science/mixtures-elements-and-compounds/structure-of-an-atom/', TemplateView.as_view(template_name='educations/atom_builder.xhtml'), name='atom_builder_lab'),
     path('grade-9/integrated-science/force-and-energy/slinky-waves/', TemplateView.as_view(template_name='educations/slinky_waves.xhtml'), name='slinky_waves_lab'),
@@ -17,6 +19,8 @@ urlpatterns = [
     path('grade-9/integrated-science/force-and-energy/curved-mirrors/image-formation/', TemplateView.as_view(template_name='educations/concave_images.xhtml'), name='concave_images_lab'),
     path('grade-9/integrated-science/force-and-energy/curved-mirrors/', TemplateView.as_view(template_name='educations/curved_mirrors.xhtml'), name='curved_mirrors_lab'),
     path('grade-7/integrated-science/scientific-investigation/microscope/', TemplateView.as_view(template_name='educations/microscope.xhtml'), name='microscope_lab'),
+    path('grade-7/integrated-science/scientific-investigation/microscope/assembly-guide/', microscope_assembly_lesson, name='microscope_assembly_lesson'),
+    path('grade-7/integrated-science/scientific-investigation/microscope/assembly-guide/media/<slug:kind>/', microscope_assembly_asset, name='microscope_assembly_asset'),
     path('grade-7/integrated-science/living-things-and-environment/human-urinary-system/', TemplateView.as_view(template_name='educations/human_urinary_system.xhtml'), name='human_urinary_system_lab'),
     path('grade-7/integrated-science/living-things-and-environment/human-skin/', TemplateView.as_view(template_name='educations/human_skin.xhtml'), name='human_skin_lab'),
     path('grade-7/integrated-science/living-things-and-environment/female-reproductive-system/', reproductive_system_lesson, {'system': 'female'}, name='female_system_lesson'),
