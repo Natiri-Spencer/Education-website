@@ -1,9 +1,9 @@
 # CBE STEM ACADEMY
 
-## Latest classroom updates ? 30 November 2026
+## Latest classroom updates - 30 November 2026
 
-- **Grade 8 ? Living Things and Its Environment ? Plant and animal cells:** drag the microscope and prepared slides to the bench, load one slide at a time, switch on the light and focus at 40??400?. Explore the naturalistic cell structures, save observations and complete five multiple-choice comparison questions. These are enhanced teaching illustrations. Focused images have no residual blur; highlights identify parts without replacing specimen colours.
-- **Grade 7 ? Scientific Investigation ? Microscope Assembly Guide:** a three-minute animation includes narration, English captions, a transcript and a link to the 12-part microscope builder. Its public media assets are included in portable Docker deployment.
+- **Grade 8 > Living Things and Its Environment > Plant and animal cells:** drag the microscope and prepared slides to the bench, load one slide at a time, switch on the light and focus at 40x to 400x. Explore the naturalistic cell structures, save observations and complete five multiple-choice comparison questions. These are enhanced teaching illustrations. Focused images have no residual blur; highlights identify parts without replacing specimen colours.
+- **Grade 7 > Scientific Investigation > Microscope Assembly Guide:** a three-minute animation includes narration, English captions, a transcript and a link to the 12-part microscope builder. Its public media assets are included in portable Docker deployment.
 - Cell notebook drafts, captured views and comparison history use independent account-scoped storage keys, appear in the Grade 8 notebook hub and export as a JSON backup. Existing osmosis, diffusion and other practicals remain available. Both microscope activities support learner-paced work; the cell lab includes touch and keyboard alternatives.
 
 Validation: **357 JavaScript tests** passed, along with **five focused Django microscope tests**. The complete Django regression suite previously passed **140 tests** for these additions. Desktop and phone checks passed dragging, slide loading, focus, comparisons, saving, recovery and export. Production static asset collection passed. Teacher content approval remains part of launch preparation.
