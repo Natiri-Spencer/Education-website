@@ -11,6 +11,7 @@ from .curriculum_lessons import microscope_assembly_lesson, microscope_assembly_
 app_name = 'educations'
 
 urlpatterns = [
+    path('grade-8/integrated-science/force-and-energy/pressure-in-solids/', TemplateView.as_view(template_name='educations/solid_pressure.xhtml'), name='solid_pressure_lab'),
     path('grade-8/integrated-science/living-things-and-environment/plant-cell-model/', TemplateView.as_view(template_name='educations/cell_builder.xhtml', extra_context={'cell_kind': 'plant'}), name='plant_cell_builder_lab'),
     path('grade-8/integrated-science/living-things-and-environment/animal-cell-model/', TemplateView.as_view(template_name='educations/cell_builder.xhtml', extra_context={'cell_kind': 'animal'}), name='animal_cell_builder_lab'),
     path('grade-8/integrated-science/living-things-and-environment/plant-and-animal-cells/', TemplateView.as_view(template_name='educations/cell_microscope.xhtml'), name='cell_microscope_lab'),
