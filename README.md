@@ -1,6 +1,54 @@
 # CBE STEM ACADEMY
 
-## Latest classroom updates - 30 November 2026
+## Latest classroom updates - 3 December 2026
+
+### Consistent science lab layouts
+
+Standalone science labs and science activities embedded in the Grade 7–9 dashboards share the atom lab's navy panels, teal information, lime primary actions, form controls and apparatus cards. Desktop layouts use three regions: procedure, workbench/notebook and apparatus shelf. Narrow screens stack these regions. Diagram colours retain their scientific meaning.
+
+The cell builders, cell microscope and solid-pressure lab also provide PDF notebook downloads.
+
+### Grade 8: Pressure in liquids
+
+Open **Grade 8 → Integrated Science → Force and Energy → Pressure in liquids**, or visit `/educations/grade-8/integrated-science/force-and-energy/pressure-in-liquids/` on your running site.
+
+1. Place the collecting tray, open vessel, water jug and ruler on the bench. Drag apparatus or select it and use **Place selected apparatus**.
+2. Write a prediction, choose a water-level mark and select **Fill to mark**.
+3. Select **Remove tape**. Water visibly drains, the level drops and the sideways jet weakens. Playback runs at **30× model time**; the starting-level marker and drop readout show the change. Water below the outlet remains in the vessel.
+4. Select **Pause and read**, enter the depth above the outlet and write an observation. **Step 10 s** advances ten seconds of model time for learner-paced observation.
+5. Select **Record this run**. Nearby guidance explains missing steps or incorrect readings without losing the observation.
+6. Replace the tape, refill and record a second run with the same hole at a depth at least **5 cm different**. Then record a run with **Both sides** selected.
+7. Answer all **five multiple-choice questions**, including a pressure calculation, and select **Record & check answers**. Results and missing requirements appear beside the button. Changed answers can be checked again; repeat clicks do not create duplicate saved checks.
+8. Download the PDF notebook or review saved evidence in **My lab notebooks**. Resetting apparatus retains trials and answers. Restored drafts start paused with the holes taped.
+
+The pressure table shows the working for **p = hρg**:
+
+- **p**: water-column pressure in pascals (Pa).
+- **h**: depth below the water surface, converted from centimetres to metres by dividing by 100. The outlet is 10 cm above the base, so subtract 10 cm from the water-level reading first.
+- **ρ** (rho): water density, **1000 kg/m³**.
+- **g**: gravitational field strength, **9.8 N/kg**.
+
+For example, a water level of 25 cm gives a depth of 15 cm = 0.15 m, so **p = 0.15 × 1000 × 9.8 = 1470 Pa**. Table calculations use the learner's recorded depth and round pressure to the nearest pascal. Atmospheric pressure is excluded. Jet paths are idealised teaching illustrations, not calibrated experimental measurements.
+
+Drafts, observations and checked answers use the existing storage adapter under `grade8-liquid-pressure-v1-draft`. Earlier saved checks remain readable when the fifth question is added.
+
+### Verification
+
+Run the liquid-pressure model and UI regression tests from the repository root:
+
+```powershell
+node --test educations/js_tests/liquid_pressure.test.cjs educations/js_tests/liquid_pressure_ui.test.cjs
+```
+
+All **18 liquid-pressure tests** passed, covering drainage, pause/resume, depth calculations, recording, quiz feedback, corrected answers, duplicate prevention, draft recovery and PDF export data. The complete **401-test JavaScript suite** and **3 Django liquid-pressure route/template tests** also passed before this update was pushed. These automated checks do not replace classroom content review or visual browser verification.
+
+The Django route/template checks can be run with the project's Python environment:
+
+```powershell
+python manage.py test educations.test_liquid_pressure
+```
+
+## Previous classroom updates - 30 November 2026
 
 - **Grade 8 > Living Things and Its Environment > Plant and animal cells:** drag the microscope and prepared slides to the bench, load one slide at a time, switch on the light and focus at 40x to 400x. Explore the naturalistic cell structures, save observations and complete five multiple-choice comparison questions. These are enhanced teaching illustrations. Focused images have no residual blur; highlights identify parts without replacing specimen colours.
 - **Grade 7 > Scientific Investigation > Microscope Assembly Guide:** a three-minute animation includes narration, English captions, a transcript and a link to the 12-part microscope builder. Its public media assets are included in portable Docker deployment.

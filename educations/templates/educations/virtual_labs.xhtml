@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}Virtual Labs | CBE STEM ACADEMY{% endblock %}
-{% block body_class %}virtual-labs-body{% endblock %}
+{% block body_class %}virtual-labs-body science-lab-host{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'educations/measuring_current.css' %}?v=3">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="{% static 'educations/mathematics.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'educations/geometry_workspace.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'educations/capacity_workspace.css' %}?v=1">
-{% endblock %}
+<link rel="stylesheet" href="{% static 'educations/science_lab_theme.css' %}?v=3">{% endblock %}
 
 {% block content %}
 <div class="virtual-labs-page">
@@ -242,8 +242,8 @@
     </section>
 
     <section id="simulation-view" class="simulation-view" hidden>
-    <section class="lab-app" aria-labelledby="lab-title" data-grade="7">
-        <header class="lab-app-header">
+    <section class="lab-app science-lab" aria-labelledby="lab-title" data-grade="7">
+        <header class="lab-app-header science-lab-header">
             <div class="lab-logo-cluster" aria-hidden="true"><span class="science-mark">⚗</span></div>
             <div class="lab-app-title">
                 <h2 id="lab-title">INTEGRATED SCIENCE | ACID, BASES, AND INDICATORS | GRADE 7 ACID BASES AND INDICATORS</h2>
@@ -254,8 +254,8 @@
             </div>
         </header>
 
-        <div class="lab-layout">
-            <aside class="lab-procedure" aria-labelledby="procedure-title">
+        <div class="lab-layout science-lab-layout">
+            <aside class="lab-procedure science-lab-procedure" aria-labelledby="procedure-title">
                 <div class="lab-panel-heading">
                     <div><h2 id="procedure-title">PROCEDURE</h2></div>
                     <button type="button" class="procedure-collapse" aria-label="Procedure panel">‹</button>
@@ -276,7 +276,7 @@
                 <button type="button" id="procedure-next" class="procedure-next">NEXT&nbsp; ›</button>
             </aside>
 
-            <section class="lab-work-area" aria-label="Virtual workbench">
+            <section class="lab-work-area science-lab-main" aria-label="Virtual workbench">
                 <div class="lab-toolbar">
                     <div class="lab-progress-label"><span id="step-label">Preparation · step 1 of 6</span><span id="progress-label">0% complete</span></div>
                     <div class="lab-progress-track" role="progressbar" aria-label="Experiment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="lab-progress-fill"></span></div>
@@ -316,7 +316,7 @@
                 </section>
             </section>
 
-            <aside class="lab-shelf" aria-labelledby="shelf-title">
+            <aside class="lab-shelf science-lab-shelf" aria-labelledby="shelf-title">
                 <div class="shelf-objective-wrap"><label for="lab-objective">Experiment objective</label><select id="lab-objective"><option>Classification of household solutions into bases or acids</option></select></div>
                 <div class="shelf-title-wrap"><p class="eyebrow">APPARATUS SHELF</p><h2 id="shelf-title">Select an item</h2></div>
                 <div class="shelf-items">
@@ -340,8 +340,8 @@
     </section>
 
     {% include 'educations/commercial_indicators.xhtml' %}
-    <section id="apparatus-lab-app" class="lab-app apparatus-lab-app" aria-labelledby="apparatus-lab-title" hidden>
-        <header class="lab-app-header">
+    <section id="apparatus-lab-app" class="lab-app apparatus-lab-app science-lab" aria-labelledby="apparatus-lab-title" hidden>
+        <header class="lab-app-header science-lab-header">
             <div class="lab-logo-cluster" aria-hidden="true"><span class="science-mark">🔬</span></div>
             <div class="lab-app-title"><h2 id="apparatus-lab-title">INTEGRATED SCIENCE | LABORATORY APPARATUS &amp; INSTRUMENTS | GRADE 7</h2></div>
             <div class="lab-header-actions">
@@ -349,8 +349,8 @@
                 <button type="button" id="apparatus-back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Back to labs" title="Back to labs">×</button>
             </div>
         </header>
-        <div class="apparatus-activity-layout">
-            <aside class="apparatus-procedure" aria-labelledby="apparatus-procedure-title">
+        <div class="apparatus-activity-layout science-lab-layout">
+            <aside class="apparatus-procedure science-lab-procedure" aria-labelledby="apparatus-procedure-title">
                 <div class="lab-panel-heading"><h2 id="apparatus-procedure-title">PROCEDURE</h2><span class="apparatus-counter" id="apparatus-counter">1 of 6</span></div>
                 <section class="apparatus-question-card" aria-live="polite">
                     <span class="apparatus-question-icon" aria-hidden="true">🧪</span>
@@ -369,7 +369,7 @@
                 <p class="apparatus-safety-note"><strong>Safety:</strong> Treat the virtual tools as real equipment. Handle glassware carefully and ask your teacher before using unfamiliar instruments.</p>
                 <button type="button" id="apparatus-reset" class="procedure-next">START AGAIN&nbsp; ↻</button>
             </aside>
-            <main class="apparatus-workspace">
+            <main class="apparatus-workspace science-lab-main">
                 <div class="apparatus-activity-topline"><span class="eyebrow">INSTRUMENT IDENTIFICATION</span><span id="apparatus-progress-label">0 of 6 matched</span></div>
                 <div class="apparatus-progress-track" role="progressbar" aria-label="Activity progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="apparatus-progress-fill"></span></div>
 
@@ -385,7 +385,7 @@
                 <p id="apparatus-complete" class="apparatus-complete" hidden>Well done! You matched all six instruments to their uses. Review the equipment, then start again to practise.</p>
                 <section class="apparatus-notebook" aria-labelledby="apparatus-notebook-title"><h3 id="apparatus-notebook-title">Apparatus notebook</h3><p class="notebook-persist-note">Your choices are recorded and checked. Saved in this browser; resetting keeps your entries.</p><div class="table-responsive"><table><thead><tr><th>Task</th><th>My instrument</th><th>Use of the correct instrument</th><th>Mark &amp; correction</th></tr></thead><tbody id="apparatus-notebook-rows"></tbody></table></div><button type="button" class="notebook-clear" id="apparatus-clear-notebook">Clear this notebook</button></section>
             </main>
-            <aside class="shared-apparatus-shelf"><div class="shared-objective"><small>EXPERIMENT OBJECTIVE</small><p>Match laboratory instruments to their uses.</p></div><h3>APPARATUS SHELF</h3>                <div class="apparatus-choice-grid" id="apparatus-choice-grid" aria-label="Apparatus shelf">
+            <aside class="shared-apparatus-shelf science-lab-shelf"><div class="shared-objective"><small>EXPERIMENT OBJECTIVE</small><p>Match laboratory instruments to their uses.</p></div><h3>APPARATUS SHELF</h3>                <div class="apparatus-choice-grid" id="apparatus-choice-grid" aria-label="Apparatus shelf">
                     <button type="button" class="apparatus-choice" data-apparatus-choice="beaker"><span aria-hidden="true">🧪</span><strong>Beaker</strong><small>Hold or mix liquids</small></button>
                     <button type="button" class="apparatus-choice" data-apparatus-choice="cylinder"><span aria-hidden="true">🥛</span><strong>Measuring cylinder</strong><small>Measure liquid volume</small></button>
                     <button type="button" class="apparatus-choice" data-apparatus-choice="dropper"><span aria-hidden="true">💧</span><strong>Dropper</strong><small>Transfer small amounts</small></button>
@@ -397,8 +397,8 @@
         </div>
     </section>
 
-    <section id="mixture-lab-app" class="lab-app mixture-lab-app" aria-labelledby="mixture-lab-title" hidden>
-        <header class="lab-app-header">
+    <section id="mixture-lab-app" class="lab-app mixture-lab-app science-lab" aria-labelledby="mixture-lab-title" hidden>
+        <header class="lab-app-header science-lab-header">
             <div class="lab-logo-cluster" aria-hidden="true"><span class="science-mark">🧪</span></div>
             <div class="lab-app-title"><h2 id="mixture-lab-title">INTEGRATED SCIENCE | MIXTURES | GRADE 7</h2></div>
             <div class="lab-header-actions">
@@ -406,8 +406,8 @@
                 <button type="button" id="mixture-back-to-lesson" class="lab-icon-button lab-close-button" aria-label="Back to labs" title="Back to labs">×</button>
             </div>
         </header>
-        <div class="mixture-simulation-layout">
-            <aside class="mixture-method-sidebar" aria-labelledby="mixture-method-heading">
+        <div class="mixture-simulation-layout science-lab-layout">
+            <aside class="mixture-method-sidebar science-lab-procedure" aria-labelledby="mixture-method-heading">
                 <div class="lab-panel-heading"><h2 id="mixture-method-heading">PROCEDURE</h2></div>
 <ol id="sep-procedure" class="shared-procedure" hidden></ol><ol class="evap-procedure shared-procedure"><li>Place the heatproof mat on the workbench.</li><li>Place the Bunsen burner on the mat.</li><li>Position the tripod over the burner.</li><li>Lay wire gauze on the tripod.</li><li>Place the evaporating dish on the gauze.</li><li>Pour salt solution into the dish and return the empty beaker.</li><li>Predict what will remain, then start gentle heating.</li><li>Observe evaporation and salt crystals. Allow the dish to cool.</li><li>Record and check your observations.</li></ol>
                     <section class="mixture-step-card" aria-live="polite">
@@ -432,7 +432,7 @@
                 </nav>
                 <p class="mixture-safety-note"><strong>Virtual lab safety:</strong> These activities are simulations. Do not heat ammonium chloride or ethanol, or handle groundnuts, as a home experiment.</p>
             </aside>
-            <main class="mixture-simulation-main">
+            <main class="mixture-simulation-main science-lab-main">
                 <div class="mixture-simulation-heading">
                     <div><p class="eyebrow">GRADE 7 · INTEGRATED SCIENCE</p><h2 id="mixture-method-title">Evaporation</h2><p id="mixture-objective">Separate dissolved salt from salt solution.</p><p id="mixture-method-safety" class="mixture-method-safety"></p></div>
                     <span class="mixture-step-count" id="mixture-step-count">Step 1</span>
@@ -459,7 +459,7 @@
                 <div class="work-area-heading mixture-workbench-label"><span>WORKBENCH</span><span class="drop-hint">Follow the procedure to explore this method</span></div>
                 <p id="mixture-live-feedback" class="mixture-live-feedback" role="status" aria-live="polite"></p>
             </main>
-            <aside class="mixture-apparatus-shelf" aria-labelledby="mixture-shelf-title">
+            <aside class="mixture-apparatus-shelf science-lab-shelf" aria-labelledby="mixture-shelf-title">
                 <div class="mixture-shelf-heading"><h2 id="mixture-shelf-title">APPARATUS SHELF</h2><span id="mixture-shelf-count"></span></div>
                 <p id="mixture-shelf-state" class="mixture-shelf-state">Equipment and materials for this method</p>
                 <ul id="mixture-shelf-items" class="mixture-shelf-items"></ul>
