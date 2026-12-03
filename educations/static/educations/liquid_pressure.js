@@ -28,7 +28,7 @@
  function render(){
   $('mode').value=s.mode;$('level').value=s.target;$('mode').disabled=s.open;$('level').disabled=s.open;
   $('fill').disabled=s.open||!['vessel','jug','tray'].every(id=>s.collected.includes(id));$('release').disabled=s.open||s.level<=10;
-  $('pause').disabled=!s.open||s.level<=10;$('pause').textContent=s.paused?'Resume flow':'Pause and read';$('seal').disabled=!s.open;$('step').disabled=!s.open||s.level<=10;
+  $('pause').disabled=!s.open||s.level<=10||$('still').checked;$('pause').textContent=s.paused?'Resume flow':'Pause and read';$('seal').disabled=!s.open;$('step').disabled=!s.open||s.level<=10;
   updateRecording();
   for(const[id,b]of buttons){b.disabled=s.collected.includes(id);b.setAttribute('aria-pressed',String(selected===id));}
   $('place').disabled=!selected;$('selected').textContent=selected?m.items[selected]+' selected. Place it on the bench.':'Drag apparatus, or select an item and choose Place selected apparatus.';
@@ -51,9 +51,9 @@
  $('mode').onchange=e=>act(m.setMode(s,e.target.value));$('level').onchange=e=>{s.target=Number(e.target.value);persist();tell({message:'Mark selected. Choose Fill to mark to change the water level.'});};
  $('place').onclick=place;$('fill').onclick=()=>{act(m.fill(s));$('depth').value='';};
  $('release').onclick=()=>{const r=m.release(s);if(!r.error&&$('still').checked)s.paused=true;act(r);};
- $('seal').onclick=()=>act(m.seal(s));$('pause').onclick=()=>{s.paused=!s.paused;act({message:s.paused?'Paused. Read the scale and record your observation.':'Flow resumed. Watch the changing water level and jet.'});};
+ $('seal').onclick=()=>act(m.seal(s));$('pause').onclick=()=>{if($('still').checked){act({message:'Step mode is enabled. Use Step 10 s, or turn off step mode to resume continuous flow.'});return;}s.paused=!s.paused;act({message:s.paused?'Paused. Read the scale and record your observation.':'Flow resumed. Watch the changing water level and jet.'});};
  $('step').onclick=()=>{s.paused=false;m.tick(s,10);s.paused=true;act({message:'Advanced 10 seconds, then paused. Read the scale again.'});};
- $('still').onchange=()=>{if($('still').checked){s.paused=true;render();persist();}};
+ $('still').onchange=()=>{if($('still').checked)s.paused=true;render();persist();};
  $('record').onclick=()=>{
   const r=m.record(s,$('depth').value);
   act(r);

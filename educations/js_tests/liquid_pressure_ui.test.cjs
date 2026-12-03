@@ -37,11 +37,16 @@ test('learner can assemble, record a depth, download PDF and reset without losin
  assert.equal(saved.trials.length,1);assert.deepEqual(saved.collected,[]);assert.equal(saved.open,false);
 });
 test('step mode stops continuous movement but can still collect a valid reading',async()=>{
- const {get,data}=await app();for(const b of get('shelf').children){b.onclick();get('place').onclick();}
+ const {get,data,advance}=await app();for(const b of get('shelf').children){b.onclick();get('place').onclick();}
  get('prediction').oninput({target:{value:'Water will push sideways.'}});get('still').checked=true;get('fill').onclick();get('release').onclick();
  assert.equal(JSON.parse(data.get('grade8-liquid-pressure-v1-draft')).paused,true);
  assert.equal(get('record').disabled,false);get('record').onclick();assert.match(get('record-feedback').textContent,/Step 10 s/);
  get('step').onclick();assert.equal(get('record').disabled,false);
+ assert.equal(get('pause').disabled,true);
+ const pausedBoard=get('board').innerHTML;get('pause').onclick();advance(1000);
+ assert.equal(get('board').innerHTML,pausedBoard,'Resume must not animate the vessel while step mode is enabled.');
+ get('still').checked=false;get('still').onchange();assert.equal(get('pause').disabled,false);
+ get('pause').onclick();advance(1000);assert.notEqual(get('board').innerHTML,pausedBoard);
 });
 
 test('restored taped draft explains the next step beside the record button and keeps observations',async()=>{

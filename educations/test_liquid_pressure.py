@@ -44,3 +44,28 @@ class LiquidPressureTests(TestCase):
                     self.assertIn(region,parser.classes)
                 self.assertEqual(len(parser.ids),len(set(parser.ids)))
                 self.assertContains(response,'science_lab_theme.css')
+
+    def test_grade_dashboards_have_unique_active_ids_and_shared_theme(self):
+        class Parser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.ids=[]
+                self.template_depth=0
+            def handle_starttag(self,tag,attrs):
+                if tag=='template':
+                    self.template_depth+=1
+                if not self.template_depth:
+                    attrs=dict(attrs)
+                    if 'id' in attrs:
+                        self.ids.append(attrs['id'])
+            def handle_endtag(self,tag):
+                if tag=='template':
+                    self.template_depth-=1
+        for grade in [7,8,9]:
+            with self.subTest(grade=grade):
+                response=self.client.get(reverse('virtual_labs_grade',kwargs={'grade':grade}))
+                self.assertEqual(response.status_code,200)
+                parser=Parser()
+                parser.feed(response.content.decode())
+                self.assertEqual(len(parser.ids),len(set(parser.ids)))
+                self.assertContains(response,'science_lab_theme.css')

@@ -62,3 +62,21 @@ test('fifth question grades pressure calculation and preserves earlier saved ans
  assert.match(m.grade(restored).feedback,/0.20 × 1000 × 9.8 = 1960 Pa/);
  restored.answers.calculation='correct';assert.equal(m.grade(restored).score,5);
 });
+
+test('a fair comparison uses the recorded readings displayed in the notebook',()=>{
+ const s=m.create();s.trials=[{mode:'depth',depth:19.6,depthReading:20},{mode:'depth',depth:15.1,depthReading:15}];
+ assert.equal(m.evidence(s).depth,true);
+ s.trials[1].depthReading=16;assert.equal(m.evidence(s).depth,false);
+ delete s.trials[0].depthReading;delete s.trials[1].depthReading;s.trials[0].depth=21;
+ assert.equal(m.evidence(s).depth,true,'Earlier trials without a separate reading still use the stored depth.');
+});
+
+test('depth readings cannot produce negative pressure or exceed the vessel range',()=>{
+ const s=setup();m.fill(s);m.release(s);m.tick(s,1);s.paused=true;s.observation='A weak jet remains.';
+ s.level=10.1;assert.ok(m.record(s,-.2).error);
+ s.level=40;assert.ok(m.record(s,30.2).error);
+ assert.equal(s.trials.length,0);
+ s.trials=[{mode:'depth',level:10.1,depthReading:-.2,observation:'Saved observation'}];
+ const restored=m.restore(s);assert.ok(restored.trials[0].pressure>=0);
+ assert.equal(restored.trials[0].observation,'Saved observation');
+});

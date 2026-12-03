@@ -9,6 +9,7 @@
     color:var(--lab-text);background:var(--lab-page);border:0;border-radius:0;
     height:auto;min-height:100dvh;overflow:visible;
 }
+.science-lab-host .science-lab:fullscreen {height:100dvh;overflow:auto}
 .science-lab-host .science-lab .science-lab-header {
     display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
     min-height:100px;height:auto;color:var(--lab-text);
@@ -40,11 +41,11 @@
 .science-lab-host .science-lab :is(.science-lab-shelf>h3,.mixture-shelf-heading h2) {
     margin:.6rem 0;padding:0;border:0;font-size:1.15rem;letter-spacing:normal;color:var(--lab-text);
 }
-.science-lab-host .science-lab :is(.shelf-items,.ci-shelf-grid,.apparatus-choice-grid,.mixture-shelf-items,#mag-shelf-items,#mp-shelf-items,#mc-shelf-items,#ee-shelf-items,#es-shelf-items,#photo-shelf,#g8-shelf,.evap-shelf-items,#sep-items,#sd-items) {
+.science-lab-host .science-lab :is(.shelf-items,.ci-shelf-grid,.apparatus-choice-grid,.mixture-shelf-items,#mag-shelf-items,#mp-shelf,#mc-shelf-items,#ee-shelf-items,#solar-shelf,#photo-shelf,#g8-shelf,.evap-shelf-items,#sep-shelf-items,#sd-items) {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.8rem 0;padding:0;border:0;
 }
 .science-lab-host .science-lab :is(.science-lab-shelf,.evap-shelf,.sep-shelf,.sd-shelf) :is(button[draggable],.apparatus-choice,.shelf-item),
-.science-lab-host .science-lab :is(#mag-shelf-items,#mp-shelf-items,#mc-shelf-items,#ee-shelf-items,#es-shelf-items,#photo-shelf,#g8-shelf,#sep-items,#sd-items) button {
+.science-lab-host .science-lab :is(#mag-shelf-items,#mp-shelf,#mc-shelf-items,#ee-shelf-items,#solar-shelf,#photo-shelf,#g8-shelf,#sep-shelf-items,#sd-items) button {
     width:100%;min-height:130px;border:1px solid #607c93;border-radius:6px;padding:.5rem;
     background:var(--lab-raised);color:var(--lab-text);box-shadow:none;font-size:.85rem;line-height:1.5;
 }
@@ -58,9 +59,12 @@
 /* Nested separation activities keep their workbench and shelf in the parent grid. */
 .science-lab-host .science-lab :is(.evap-shelf,.sep-shelf,.sd-shelf) {background:var(--lab-panel);color:var(--lab-text);border-color:var(--lab-line)}
 .science-lab-host .science-lab[data-active-method=evaporation] .evap-activity {grid-template-columns:minmax(0,1fr) 260px}
+.science-lab-host .science-lab :is(.separation-activity,.sd-activity) {grid-template-columns:minmax(0,1fr) 260px}
+.science-lab-host .science-lab .sd-shelf {grid-row:auto}
 @media(min-width:901px) and (max-width:1150px) {
     .science-lab-host .science-lab .science-lab-layout.science-lab-layout {grid-template-columns:200px minmax(0,1fr) 220px}
     .science-lab-host .science-lab[data-active-method=evaporation] .evap-activity {grid-template-columns:minmax(0,1fr) 220px}
+    .science-lab-host .science-lab :is(.separation-activity,.sd-activity) {grid-template-columns:minmax(0,1fr) 220px}
 }
 @media(max-width:900px) {
     .science-lab-host .science-lab .science-lab-layout.science-lab-layout {display:flex;flex-direction:column}
@@ -70,7 +74,8 @@
     .science-lab-host .science-lab :is(.science-lab-procedure,.science-lab-main,.science-lab-shelf) {height:auto;min-height:0;width:100%;grid-column:auto;grid-row:auto}
     .science-lab-host .science-lab .science-lab-shelf {position:static;max-height:none}
     .science-lab-host .science-lab[data-active-method=evaporation] .evap-activity {display:block;width:100%}
-    .science-lab-host .science-lab :is(.shelf-items,.ci-shelf-grid,.apparatus-choice-grid,.mixture-shelf-items,#mag-shelf-items,#mp-shelf-items,#mc-shelf-items,#ee-shelf-items,#es-shelf-items,#photo-shelf,#g8-shelf,.evap-shelf-items,#sep-items,#sd-items) {grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+    .science-lab-host .science-lab :is(.separation-activity,.sd-activity) {grid-template-columns:minmax(0,1fr);grid-column:auto;width:100%}
+    .science-lab-host .science-lab :is(.shelf-items,.ci-shelf-grid,.apparatus-choice-grid,.mixture-shelf-items,#mag-shelf-items,#mp-shelf,#mc-shelf-items,#ee-shelf-items,#solar-shelf,#photo-shelf,#g8-shelf,.evap-shelf-items,#sep-shelf-items,#sd-items) {grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
 }
 .science-lab-page {
     --lab-page:#102036; --lab-panel:#192a42; --lab-raised:#213a52;

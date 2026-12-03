@@ -1,7 +1,7 @@
 {% extends 'educations/base.xhtml' %}{% load static %}
 {% block title %}Pressure in liquids | Grade 8 virtual lab{% endblock %}
 {% block body_class %}science-lab-page{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'educations/liquid_pressure.css' %}?v=4"><link rel="stylesheet" href="{% static 'educations/science_lab_theme.css' %}?v=3">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'educations/liquid_pressure.css' %}?v=4"><link rel="stylesheet" href="{% static 'educations/science_lab_theme.css' %}?v=4">{% endblock %}
 {% block content %}
 <div id="lp-app" class="science-lab lp-app" aria-busy="true">
  <header class="science-lab-header lp-header"><div><a href="{% url 'virtual_labs_grade' grade=8 %}#g8-force-energy-heading">Back to Grade 8 labs</a><p>GRADE 8 · INTEGRATED SCIENCE · FORCE AND ENERGY</p><h1>Pressure in liquids</h1><p>Change the depth. Observe the jet. Explain your evidence.</p></div></header>
@@ -23,4 +23,4 @@
  </div>
 </div>
 {% endblock %}
-{% block extra_scripts %}<script src="{% static 'educations/liquid_pressure_model.js' %}?v=3" defer></script><script src="{% static 'educations/liquid_pressure_art.js' %}?v=2" defer></script><script src="{% static 'educations/liquid_pressure.js' %}?v=5" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'educations/liquid_pressure_model.js' %}?v=4" defer></script><script src="{% static 'educations/liquid_pressure_art.js' %}?v=2" defer></script><script src="{% static 'educations/liquid_pressure.js' %}?v=6" defer></script>{% endblock %}
