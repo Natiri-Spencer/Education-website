@@ -59,9 +59,70 @@ class AccountFlowTests(TestCase):
     def test_email_failure_keeps_request_pending_without_collecting_username(self):
         with patch('learning.account_views.deliver',return_value=False):
             response=self.client.post('/accounts/signup/',{'age_band':'adult','email':'a@example.com','acknowledge':'on'})
-        self.assertContains(response,'Email is waiting')
+        self.assertContains(response,'Approval email not sent')
         self.assertIsNone(SignupRequest.objects.get().approved_at)
         self.assertFalse(get_user_model().objects.exists())
+
+    @override_settings(DEBUG=True, EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend')
+    def test_console_output_cannot_count_as_sent_approval(self):
+        with patch('learning.services.send_mail') as send:
+            response = self.client.post('/accounts/signup/', {'age_band': 'adult', 'email': 'a@example.com', 'acknowledge': 'on'})
+            send.assert_not_called()
+        self.assertContains(response, 'Approval email not sent')
+        self.assertNotContains(response, 'Check the recovery inbox')
+        self.assertNotContains(response, 'development server output')
+        self.assertIsNone(SignupRequest.objects.get().approved_at)
+        self.assertFalse(get_user_model().objects.exists())
+        resend = self.client.post(reverse('learning:resend', args=[SignupRequest.objects.get().pk]), {'confirm': 'on'})
+        self.assertContains(resend, 'Approval email unavailable')
+
+    @override_settings(EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend', EMAIL_HOST_PASSWORD='', EMAIL_HOST_USER='resend', DEFAULT_FROM_EMAIL='accounts@natriumacademy.co.ke')
+    def test_missing_smtp_credentials_show_the_same_recovery_outage_for_all_accounts(self):
+        user = account('reset-unavailable')
+        with patch('learning.services.send_mail') as send:
+            known = self.client.post('/accounts/password_reset/', {'username': user.username, 'email': user.email})
+            unknown = self.client.post('/accounts/password_reset/', {'username': 'missing', 'email': 'missing@example.com'})
+            send.assert_not_called()
+        self.assertEqual(known.content, unknown.content)
+        self.assertContains(known, 'Password recovery unavailable')
+        self.assertNotContains(known, 'a reset link will be sent')
+
+    @override_settings(DEBUG=True, EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend', EMAIL_HOST='mail.example.com', EMAIL_HOST_USER='accounts@natriumacademy.co.ke', EMAIL_HOST_PASSWORD='fixture-only-password', DEFAULT_FROM_EMAIL='accounts@natriumacademy.co.ke')
+    def test_configured_smtp_approval_uses_email_instead_of_console_output(self):
+        with patch('learning.services.send_mail', return_value=1) as send:
+            response = self.client.post('/accounts/signup/', {'age_band': 'adult', 'email': 'a@example.com', 'acknowledge': 'on'})
+        send.assert_called_once()
+        self.assertContains(response, 'Check the recovery inbox')
+        self.assertNotContains(response, 'development server output')
+
+    def test_smtp_credentials_select_smtp_in_development_and_allow_explicit_override(self):
+        import os
+        import runpy
+        settings_path = str(Path(__file__).resolve().parent.parent / 'spencer_project' / 'settings.py')
+        env = dict(os.environ, DJANGO_LOAD_DOTENV='false', DJANGO_DEBUG='true', EMAIL_HOST_PASSWORD='fixture-only-password')
+        env.pop('EMAIL_BACKEND', None)
+        with patch.dict(os.environ, env, clear=True):
+            configured = runpy.run_path(settings_path)
+        self.assertEqual(configured['EMAIL_BACKEND'], 'django.core.mail.backends.smtp.EmailBackend')
+        env['EMAIL_BACKEND'] = 'django.core.mail.backends.console.EmailBackend'
+        with patch.dict(os.environ, env, clear=True):
+            configured = runpy.run_path(settings_path)
+        self.assertEqual(configured['EMAIL_BACKEND'], env['EMAIL_BACKEND'])
+
+    def test_smtp_supports_secure_cpanel_port_and_rejects_conflicting_encryption(self):
+        import os
+        import runpy
+        settings_path = str(Path(__file__).resolve().parent.parent / 'spencer_project' / 'settings.py')
+        env = dict(os.environ, DJANGO_LOAD_DOTENV='false', DJANGO_DEBUG='true', EMAIL_PORT='465')
+        for name in ('EMAIL_USE_SSL', 'EMAIL_USE_TLS'):
+            env.pop(name, None)
+        with patch.dict(os.environ, env, clear=True):
+            configured = runpy.run_path(settings_path)
+        self.assertTrue(configured['EMAIL_USE_SSL'])
+        self.assertFalse(configured['EMAIL_USE_TLS'])
+        env.update(EMAIL_USE_SSL='true', EMAIL_USE_TLS='true')
+        with patch.dict(os.environ, env, clear=True), self.assertRaisesRegex(RuntimeError, 'cannot both be enabled'):
+            runpy.run_path(settings_path)
 
     def test_recovery_responses_are_generic_and_reset_token_is_single_use(self):
         user=account('resetme')

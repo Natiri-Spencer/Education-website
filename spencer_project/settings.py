@@ -215,12 +215,20 @@ PASSWORD_RESET_TIMEOUT = 3600
 PUBLIC_CONTACT_EMAIL = os.environ.get("PUBLIC_CONTACT_EMAIL", "")
 SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", PUBLIC_CONTACT_EMAIL)
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "accounts@localhost")
-EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend" if DEBUG else "django.core.mail.backends.smtp.EmailBackend")
-EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.resend.com")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "resend")
+EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", str(EMAIL_PORT == 465)).lower() in {"1", "true", "yes"}
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", str(not EMAIL_USE_SSL)).lower() in {"1", "true", "yes"}
+if EMAIL_USE_SSL and EMAIL_USE_TLS:
+    raise RuntimeError("EMAIL_USE_SSL and EMAIL_USE_TLS cannot both be enabled.")
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend"
+    if EMAIL_HOST_PASSWORD or not DEBUG
+    else "django.core.mail.backends.console.EmailBackend",
+)
 EMAIL_TIMEOUT = 15
 ACADEMY_DAILY_EMAIL_LIMIT = int(os.environ.get("ACADEMY_DAILY_EMAIL_LIMIT", "90"))
 BACKUP_MAINTENANCE_FILE = Path(os.environ.get("BACKUP_MAINTENANCE_FILE", str(BASE_DIR / "runtime" / "read-only")))

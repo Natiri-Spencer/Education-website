@@ -14,12 +14,11 @@ from django.views.decorators.debug import sensitive_post_parameters
 
 from .forms import ApprovalForm, RecoveryForm, SignupCompleteForm, SignupStartForm, StaffRecoveryForm
 from .models import AuditEvent, POLICY_VERSION, Profile, SignupRequest
-from .services import deliver, limited, read_signup, signup_token, signup_capacity
+from .services import deliver, email_delivery_available, limited, read_signup, signup_token, signup_capacity
 
 
 def form_page(request, title, form=None, text='', button='Continue', **extra):
-    return render(request, 'learning/form.html', dict(title=title, form=form, text=text, button=button,
-        local_email_preview=settings.DEBUG and settings.EMAIL_BACKEND.endswith('console.EmailBackend'), **extra))
+    return render(request, 'learning/form.html', dict(title=title, form=form, text=text, button=button, **extra))
 
 
 class SafeLoginView(LoginView):
@@ -71,15 +70,20 @@ def start_verification(request, existing):
                 'Review the policies and explicitly approve at the link below. It expires in 24 hours. '
                 'Ignore this message if you did not expect it.\n\n' + url)
         sent = deliver('Approve your NATRIUM ACADEMY account request', text, record.email)
-        return form_page(request, 'Check the recovery inbox' if sent else 'Email is waiting',
-                         text='If delivery succeeds, the recovery inbox will receive the approval link. If it does not arrive, use Resend approval after a few minutes.',
+        return form_page(request, 'Check the recovery inbox' if sent else 'Approval email not sent',
+                         text=('An approval link has been sent to the recovery email. If it has not arrived after a few minutes, check the spam folder or use Resend approval.' if sent else
+                               'Your account request is saved, but we could not send the approval email. Please try Resend approval later or contact academy staff for help.'),
                          resend_url=reverse('learning:resend', args=[record.pk]))
     return form_page(request, 'Complete account verification' if existing else 'Create a learner account', form,
-                     'Start with the recovery email and age band. Under-18 learners use a guardian’s email. Email control is not proof of guardianship; disputed requests are reviewed by academy staff.')
+                     'Start with the recovery email and age band. Under-18 learners use a guardian’s email. Email control is not proof of guardianship; disputed requests are reviewed by academy staff.',
+                     email_unavailable=not email_delivery_available())
 
 
 @require_http_methods(['GET', 'POST'])
 def resend(request, pk):
+    if not email_delivery_available():
+        return form_page(request, 'Approval email unavailable',
+                         text='Email is temporarily unavailable. Please try again later or contact academy staff for help.')
     # Opaque UUIDs prevent enumeration; response is identical for missing/used requests.
     if request.method == 'POST' and ApprovalResendForm(request.POST).is_valid() and not limited(request, 'resend', 5):
         record = SignupRequest.objects.filter(pk=pk, used_at__isnull=True, created_at__gte=timezone.now()-timezone.timedelta(days=7)).first()
@@ -176,6 +180,9 @@ def finish_signup(request, token):
 
 @require_http_methods(['GET', 'POST'])
 def recovery(request):
+    if not email_delivery_available():
+        return form_page(request, 'Password recovery unavailable',
+                         text='Email is temporarily unavailable. Please try again later or contact academy staff for help with your account.')
     form = RecoveryForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         if not limited(request, 'recovery', 5):
@@ -187,7 +194,7 @@ def recovery(request):
                 url = request.build_absolute_uri(reverse('accounts:password_reset_confirm', kwargs={
                     'uidb64': urlsafe_base64_encode(force_bytes(user.pk)), 'token': default_token_generator.make_token(user)}))
                 deliver('Reset your NATRIUM ACADEMY password', 'If requested, reset your password using this private link. It expires in one hour:\n'+url, user.email)
-        return form_page(request, 'Recovery requested', text='If the username and verified recovery email match an eligible account, a reset link will be sent. Otherwise contact academy staff. You can try again later if email is delayed.')
+        return form_page(request, 'Recovery requested', text='If the username and verified recovery email match an eligible account, we will try to send a reset link. If no email arrives, contact academy staff or try again later.')
     return form_page(request, 'Forgotten password', form, 'Enter your username and verified recovery email. Under-18 learners may use their guardian’s recovery inbox.')
 
 

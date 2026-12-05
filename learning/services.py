@@ -29,7 +29,24 @@ def limited(request, action, limit=10, seconds=3600, identity=''):
         return True
 
 
+def email_delivery_available():
+    backend = settings.EMAIL_BACKEND
+    if backend in {
+        'django.core.mail.backends.console.EmailBackend',
+        'django.core.mail.backends.filebased.EmailBackend',
+        'django.core.mail.backends.dummy.EmailBackend',
+    }:
+        return False
+    if backend == 'django.core.mail.backends.smtp.EmailBackend':
+        return bool(settings.EMAIL_HOST and settings.DEFAULT_FROM_EMAIL
+                    and not settings.DEFAULT_FROM_EMAIL.endswith('@localhost')
+                    and bool(settings.EMAIL_HOST_USER) == bool(settings.EMAIL_HOST_PASSWORD))
+    return True
+
+
 def deliver(subject, text, recipient):
+    if not email_delivery_available():
+        return False
     try:
         # Reserve a shared daily allowance, including failed delivery attempts.
         from django.utils import timezone
@@ -39,7 +56,7 @@ def deliver(subject, text, recipient):
             return False
         return send_mail(subject, text, settings.DEFAULT_FROM_EMAIL, [recipient], fail_silently=False) == 1
     except Exception:
-        logger.error('Transactional email delivery failed; message retained as pending')
+        logger.error('Transactional email delivery failed')
         return False
 
 
