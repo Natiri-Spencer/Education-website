@@ -1,4 +1,4 @@
-# CBE STEM ACADEMY
+# NATRIUM ACADEMY
 
 ## Latest classroom updates - 3 December 2026
 
@@ -90,7 +90,7 @@ Validation on 3 November 2026: 132 Python tests and 180 JavaScript tests passed.
 
 ## Current learning features
 
-- CBE STEM ACADEMY branding and an About Us page with the academy mission and vision.
+- NATRIUM ACADEMY branding and an About Us page with the academy mission and vision.
 - Classes with lesson modules, diagrams, activities, assessment questions and teacher notes.
 - A whiteboard graph plotter for linear, quadratic and cubic functions, including implicit multiplication such as `y = 2x + 5`. Students can enter a function to fill an x–y table or plot from entered table values.
 - Image and document uploads, editable graphs, handwriting recognition and account-based private saving.

@@ -1,12 +1,14 @@
-# Deploy CBE STEM ACADEMY on Hetzner
+# Deploy NATRIUM ACADEMY on HostPinnacle
 
-Prepared 4 December 2026 for the current Django and Docker Compose deployment. This guide prepares the project for a Hetzner Cloud server; it does not create a server, register a domain, or publish the site.
+Prepared 5 December 2026 for the current Django and Docker Compose deployment. This guide prepares the project for a HostPinnacle self-managed Ubuntu LTS VPS; it does not order a VPS, register a domain, or publish the site. HostPinnacle support has confirmed Ubuntu LTS availability and no undisclosed charges.
 
-## Recommended domain
+Commands in this guide are run on the Ubuntu VPS after connecting from Windows PowerShell. Do not run Ubuntu commands such as chmod, ufw, or docker compose directly in PowerShell.
 
-**`cbestemacademy.co.ke`** is the recommended address. A Kenyan domain checker reported it available from the registries on 4 December 2026. Availability can change before purchase, so confirm it with a KeNIC-accredited registrar and register it in the academy owner's name before putting it in production configuration. KeNIC's registration steps are at <https://kenic.or.ke/ke-domain-registration-process/>; the checker used was <https://tasflex.co.ke/tools/domain-checker/>.
+## Registered domain
 
-After registration, add an `A` record for the root (`@`) pointing to the Hetzner server's public IPv4 address. Add an `AAAA` record only if you have configured the server's IPv6 address and firewall. Wait for DNS to resolve before starting Caddy so it can obtain the HTTPS certificate.
+**`natriumacademy.co.ke`** is the registered production domain.
+
+The domain checkout showed HostPinnacle nameservers `rs51.rnoc.com` and `rs52.rnoc.com`; confirm those remain active. In the HostPinnacle DNS manager, create an `A` record with host `@` pointing to the VPS public IPv4 address. Do not add an `AAAA` record unless the VPS IPv6 is configured and allowed through the firewall. Wait for DNS to resolve before starting Caddy so it can obtain the HTTPS certificate.
 
 ## Deployment shape and launch status
 
@@ -15,29 +17,80 @@ After registration, add an `A` record for the root (`@`) pointing to the Hetzner
 - **PostgreSQL 16** stores accounts, classes, resources, and enrollments. **Redis** is disposable and stores caches and request limits; neither service is exposed publicly.
 - Named Docker volumes retain PostgreSQL, uploaded media, private work, runtime status, and Caddy certificates across container replacements. Volumes are not off-server backups.
 
-The current Compose setup is a single-server deployment. Start with **2 vCPUs and 4 GB RAM**, and select a server disk with room for the image, database, bundled lesson media, uploads, and growth (80 GB or more is a sensible starting point). Monitor disk and memory usage after launch. The web container runs the CPU handwriting model, so a tiny web-only instance is not a suitable target.
+The current Compose setup is a single-server deployment. The HostPinnacle self-managed VPS 1 listing shows 4 CPU cores, 6 GB RAM, and 100 GB NVMe storage, above the project starting recommendation of **2 vCPUs, 4 GB RAM, and 80 GB disk**. Confirm the allocated resources on the order. Monitor disk and memory usage after launch. The web container runs the CPU handwriting model, so a tiny web-only instance is not a suitable target.
 
-The site has not been deployed to Hetzner, and the domain, server, SMTP sender, and Cloudflare R2 backup bucket have not been purchased or configured. Public registration is disabled by default. Complete the owner/provider configuration and launch reviews in [LAUNCH_READINESS.md](LAUNCH_READINESS.md) before onboarding learners. In particular, verify email delivery and complete the required Kenyan privacy, guardian-verification, and teacher content reviews.
+The HostPinnacle VPS and `natriumacademy.co.ke` domain have been purchased. The server, DNS record, SMTP sender, and Cloudflare R2 backup bucket still need configuration; the site is not live yet. The previous Hetzner server, firewall, and NATRIUM ACADEMY project have been deleted; do not use the old server IP address. Public registration is disabled by default. Complete the owner/provider configuration and launch reviews in [LAUNCH_READINESS.md](LAUNCH_READINESS.md) before onboarding learners. In particular, verify email delivery and complete the required Kenyan privacy, guardian-verification, and teacher content reviews.
 
-## 1. Create and secure the Hetzner server
+## 1. Create and secure the HostPinnacle VPS
 
-1. In Hetzner Cloud, create a project and a current supported Ubuntu LTS server with at least 2 vCPUs, 4 GB RAM, and the disk capacity described above. Add your SSH public key when creating it. Keep the public IPv4 address for DNS setup.
-2. Create a Hetzner Cloud Firewall and attach it to the server. Allow inbound TCP 22 only from your own trusted IP where practical, TCP 80 and 443 from the internet, and UDP 443 for HTTP/3. Do not open PostgreSQL (5432), Redis (6379), or Django (8000) to the internet.
-3. Connect with your SSH key, apply Ubuntu security updates, and install Docker Engine with the official Docker instructions: <https://docs.docker.com/engine/install/ubuntu/>. Confirm Docker Compose v2 is available with `docker compose version`.
-4. Create `/opt/cbe-stem-academy` and deploy the reviewed Git commit there. Use a private repository deploy key or another authenticated Git method. Do not copy the local Python virtual environment, `.env`, SQLite database, logs, or unreviewed working files to the server.
+1. In the HostPinnacle client area, open the VPS details and note the public IPv4 address and Ubuntu LTS version. The purchased SM-VPS 1 listing shows 4 CPU cores, 6 GB RAM, and 100 GB NVMe. Keep the root password private.
+2. From Windows PowerShell, connect to the VPS:
+
+   ```powershell
+   ssh root@YOUR_VPS_IPV4
+   ```
+
+   Replace `YOUR_VPS_IPV4` with the server address from the HostPinnacle panel. Enter the root password when prompted; nothing appears while typing it. If HostPinnacle provided a different SSH username, use that and then run `sudo -i` to open a root shell.
+3. If HostPinnacle provides a network firewall, allow inbound TCP 22 (restrict it to your own public IP if practical), TCP 80 and 443, and UDP 443. Do not allow PostgreSQL (5432), Redis (6379), or Django (8000) from the internet.
+4. On Ubuntu, apply updates, install UFW, and open only the needed ports. Allow SSH before enabling UFW so you do not lock yourself out:
+
+   ```sh
+   apt update
+   apt full-upgrade -y
+   apt install -y ca-certificates curl git ufw
+   ufw allow 22/tcp
+   ufw allow 80/tcp
+   ufw allow 443/tcp
+   ufw allow 443/udp
+   ufw enable
+   ufw status verbose
+   ```
+
+5. Install Docker Engine and Compose from Docker's official Ubuntu APT repository:
+
+   ```sh
+   install -m 0755 -d /etc/apt/keyrings
+   curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+   chmod a+r /etc/apt/keyrings/docker.asc
+   tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
+   Types: deb
+   URIs: https://download.docker.com/linux/ubuntu
+   Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+   Components: stable
+   Architectures: $(dpkg --print-architecture)
+   Signed-By: /etc/apt/keyrings/docker.asc
+   EOF
+   apt update
+   apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   systemctl enable --now docker
+   docker run hello-world
+   docker compose version
+   ```
+
+   These are Docker's official Ubuntu repository steps. See <https://docs.docker.com/engine/install/ubuntu/>.
+6. Clone the reviewed `main` branch into `/opt/natrium-academy` (the current repository is public):
+
+   ```sh
+   sudo install -d -m 0755 /opt/natrium-academy
+   sudo chown "$USER":"$USER" /opt/natrium-academy
+   git clone --branch main https://github.com/Natiri-Spencer/Education-website.git /opt/natrium-academy
+   cd /opt/natrium-academy
+   ```
+
+   Use a private repository deploy key or another authenticated Git method if the repository becomes private. Do not copy the local Python virtual environment, `.env`, SQLite database, logs, or unreviewed working files to the server.
 
 For the current project, the repository root is the directory containing `manage.py`, `Dockerfile`, and `compose.yaml` (the `cbc_env` project directory in the Nat project workspace). Push the exact reviewed commit to the repository before cloning it on the server.
 
 ## 2. Configure production settings
 
-From `/opt/cbe-stem-academy`, create the private production environment file:
+From `/opt/natrium-academy`, create the private production environment file:
 
 ```sh
 cp .env.production.example .env.production
 chmod 600 .env.production
 ```
 
-Edit `.env.production` on the server. Set `SITE_DOMAIN=cbestemacademy.co.ke` only after registering the domain, set `ACME_EMAIL` to an inbox you control, and set `DJANGO_ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` to the same domain (`https://` prefix only for the CSRF origin). Generate independent secrets:
+Edit `.env.production` on the server and set these domain values: `SITE_DOMAIN=natriumacademy.co.ke`, `DJANGO_ALLOWED_HOSTS=natriumacademy.co.ke`, and `CSRF_TRUSTED_ORIGINS=https://natriumacademy.co.ke`. Set `ACME_EMAIL` to an inbox you control. Generate independent secrets:
 
 ```sh
 python3 -c "import secrets; print(secrets.token_hex(32))"
@@ -104,7 +157,7 @@ Once the domain's DNS points to the server and ports 80/443 are reachable, start
 docker compose --env-file .env.production up -d --wait
 docker compose --env-file .env.production ps
 docker compose --env-file .env.production logs --tail=100 web proxy
-curl --fail https://cbestemacademy.co.ke/health/
+curl --fail https://natriumacademy.co.ke/health/
 ```
 
 `/health/` reports ready only when PostgreSQL and Redis respond. Startup runs Django's deployment check and database migrations before Gunicorn accepts requests. For a new empty database, create an administrator with:
@@ -116,7 +169,7 @@ docker compose --env-file .env.production run --rm web python manage.py createsu
 Run the read-only public smoke check:
 
 ```sh
-python deploy/smoke.py https://cbestemacademy.co.ke
+python deploy/smoke.py https://natriumacademy.co.ke
 ```
 
 It checks HTTPS, readiness, key public pages, and seeking within a packaged lesson video. In addition, manually verify staff sign-in, uploads, uploaded-video seeking, PDF/image resources, account approval, password recovery, private work, class submissions, teacher feedback, and the backup/operations health pages. Do not use real learner data until the launch gate and supervised trial are complete.
@@ -127,23 +180,23 @@ Static assets are collected into the image and served by WhiteNoise. Caddy serve
 
 The repository includes daily encrypted backups and a monthly isolated restoration drill. The backup job pauses writes briefly, dumps PostgreSQL, copies public media and private work, records the code revision and file hashes, encrypts the snapshot with restic, and uploads it to a private Cloudflare R2 bucket. The restoration drill uses a separate Compose project, publishes no ports, and does not replace the production database.
 
-Create a private R2 bucket and bucket-scoped credentials. Do not enable a public bucket endpoint. Install `restic` on the Ubuntu host, then create `/etc/cbe-backups.env` owned by root with mode `600` and fill these values privately:
+Create a private R2 bucket and bucket-scoped credentials. Do not enable a public bucket endpoint. Install `restic` on the Ubuntu host, then create `/etc/natrium-backups.env` owned by root with mode `600` and fill these values privately:
 
 ```text
 RESTIC_REPOSITORY=s3:https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com/YOUR_PRIVATE_BUCKET
-RESTIC_PASSWORD_FILE=/etc/cbe-restic-password
+RESTIC_PASSWORD_FILE=/etc/natrium-restic-password
 AWS_ACCESS_KEY_ID=YOUR_BUCKET_SCOPED_KEY
 AWS_SECRET_ACCESS_KEY=YOUR_BUCKET_SCOPED_SECRET
 AWS_DEFAULT_REGION=auto
 ```
 
-Create `/etc/cbe-restic-password` with a strong, separate restic password and mode `600`. Keep a recovery copy outside the server and outside the bucket it decrypts. Initialize the restic repository once with these settings; do not run `restic init` against an existing repository.
+Create `/etc/natrium-restic-password` with a strong, separate restic password and mode `600`. Keep a recovery copy outside the server and outside the bucket it decrypts. Initialize the restic repository once with these settings; do not run `restic init` against an existing repository.
 
-For example, after adding the real R2 values to `/etc/cbe-backups.env`, create the password file and initialize the repository once:
+For example, after adding the real R2 values to `/etc/natrium-backups.env`, create the password file and initialize the repository once:
 
 ```sh
-sudo bash -c 'umask 077; openssl rand -base64 48 > /etc/cbe-restic-password'
-sudo bash -c 'set -a; . /etc/cbe-backups.env; set +a; restic init'
+sudo bash -c 'umask 077; openssl rand -base64 48 > /etc/natrium-restic-password'
+sudo bash -c 'set -a; . /etc/natrium-backups.env; set +a; restic init'
 ```
 
 Save a recovery copy of the generated password before proceeding. The second command creates an encrypted repository in the configured bucket; if that repository already exists, do not rerun it.
@@ -151,14 +204,14 @@ Save a recovery copy of the generated password before proceeding. The second com
 Install and enable the systemd timers:
 
 ```sh
-sudo cp deploy/cbe-backup.service deploy/cbe-backup.timer deploy/cbe-restore.service deploy/cbe-restore.timer /etc/systemd/system/
+sudo cp deploy/natrium-backup.service deploy/natrium-backup.timer deploy/natrium-restore.service deploy/natrium-restore.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now cbe-backup.timer cbe-restore.timer
-sudo systemctl start cbe-backup.service
-sudo systemctl start cbe-restore.service
+sudo systemctl enable --now natrium-backup.timer natrium-restore.timer
+sudo systemctl start natrium-backup.service
+sudo systemctl start natrium-restore.service
 ```
 
-Backups run daily at 02:00 and restoration drills run on the first day of each month at 03:00, Africa/Nairobi time. Check `systemctl status cbe-backup.timer cbe-restore.timer`, the latest backup status endpoint, and the restoration drill result after setup. Keep `.env.production`, R2 credentials, the restic password, and recovery copies private. R2 usage/allowances can change; monitor storage and operation charges.
+Backups run daily at 02:00 and restoration drills run on the first day of each month at 03:00, Africa/Nairobi time. Check `systemctl status natrium-backup.timer natrium-restore.timer`, the latest backup status endpoint, and the restoration drill result after setup. Keep `.env.production`, R2 credentials, the restic password, and recovery copies private. R2 usage/allowances can change; monitor storage and operation charges.
 
 ## 6. Updates, recovery, and limits
 
@@ -169,7 +222,7 @@ git pull --ff-only
 docker compose --env-file .env.production build
 docker compose --env-file .env.production up -d --wait
 docker compose --env-file .env.production ps
-curl --fail https://cbestemacademy.co.ke/health/
+curl --fail https://natriumacademy.co.ke/health/
 ```
 
 Keep a record of the deployed code revision with the backup. Reverting an image does not reverse database migrations; restore a compatible tested backup if rollback requires the previous database schema. Never use `docker compose down -v` on production.
@@ -178,7 +231,7 @@ The Linux image includes the bundled CPU handwriting recognizer. Windows Ink, th
 
 ## Verification record
 
-The launch-readiness record reports 132 Python and 180 JavaScript checks passing, a Linux deployment workflow passing for commit `8bbec8c`, and a 20-session synthetic load run in that workflow. The current project revision is newer than that recorded verification, so require the CI deployment workflow to pass against the exact commit chosen for Hetzner. The workflow checks the production image, PostgreSQL boundaries, HTTPS pages, packaged/uploaded video range requests, and synthetic sessions. A GitHub runner's performance result is not a guarantee of performance on the Hetzner server or Kenyan school networks.
+The launch-readiness record reports 132 Python and 180 JavaScript checks passing, a Linux deployment workflow passing for commit `8bbec8c`, and a 20-session synthetic load run in that workflow. The current project revision is newer than that recorded verification, so require the CI deployment workflow to pass against the exact commit chosen for the HostPinnacle VPS. The workflow checks the production image, PostgreSQL boundaries, HTTPS pages, packaged/uploaded video range requests, and synthetic sessions. A GitHub runner's performance result is not a guarantee of performance on the HostPinnacle VPS or Kenyan school networks.
 
 The launch-readiness record also lists the privacy, guardian verification, teacher content review, SMTP delivery, restoration, supervised-trial, and monitoring actions that remain owner-controlled. Do not mark these complete without evidence.
 

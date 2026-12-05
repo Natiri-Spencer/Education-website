@@ -65,12 +65,12 @@ def start_verification(request, existing):
                                               user=request.user if existing else None)
         token = signup_token(record)
         url = request.build_absolute_uri(reverse('learning:approve', args=[token]))
-        text = ('A request was made to create or verify an account at CBE STEM ACADEMY. '
+        text = ('A request was made to create or verify an account at NATRIUM ACADEMY. '
                 'If the learner is under 18, this must be completed by their parent or authorised guardian. '
                 'No learner username or password has been collected for a new account. '
                 'Review the policies and explicitly approve at the link below. It expires in 24 hours. '
                 'Ignore this message if you did not expect it.\n\n' + url)
-        sent = deliver('Approve your CBE STEM ACADEMY account request', text, record.email)
+        sent = deliver('Approve your NATRIUM ACADEMY account request', text, record.email)
         return form_page(request, 'Check the recovery inbox' if sent else 'Email is waiting',
                          text='If delivery succeeds, the recovery inbox will receive the approval link. If it does not arrive, use Resend approval after a few minutes.',
                          resend_url=reverse('learning:resend', args=[record.pk]))
@@ -85,7 +85,7 @@ def resend(request, pk):
         record = SignupRequest.objects.filter(pk=pk, used_at__isnull=True, created_at__gte=timezone.now()-timezone.timedelta(days=7)).first()
         if record:
             url = request.build_absolute_uri(reverse('learning:approve', args=[signup_token(record)]))
-            deliver('Your CBE STEM ACADEMY approval link', 'Review and approve this request if expected. Link expires in 24 hours:\n'+url, record.email)
+            deliver('Your NATRIUM ACADEMY approval link', 'Review and approve this request if expected. Link expires in 24 hours:\n'+url, record.email)
         return form_page(request, 'Approval requested', text='If this request can be processed, an approval message will be sent. Please check the inbox or try again later.')
     return form_page(request, 'Resend approval', ApprovalResendForm(), button='Resend approval')
 
@@ -186,7 +186,7 @@ def recovery(request):
             for user in form.get_users(form.cleaned_data['email']):
                 url = request.build_absolute_uri(reverse('accounts:password_reset_confirm', kwargs={
                     'uidb64': urlsafe_base64_encode(force_bytes(user.pk)), 'token': default_token_generator.make_token(user)}))
-                deliver('Reset your CBE STEM ACADEMY password', 'If requested, reset your password using this private link. It expires in one hour:\n'+url, user.email)
+                deliver('Reset your NATRIUM ACADEMY password', 'If requested, reset your password using this private link. It expires in one hour:\n'+url, user.email)
         return form_page(request, 'Recovery requested', text='If the username and verified recovery email match an eligible account, a reset link will be sent. Otherwise contact academy staff. You can try again later if email is delayed.')
     return form_page(request, 'Forgotten password', form, 'Enter your username and verified recovery email. Under-18 learners may use their guardian’s recovery inbox.')
 

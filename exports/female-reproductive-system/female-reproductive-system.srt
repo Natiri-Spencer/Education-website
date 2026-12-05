@@ -1,9 +1,9 @@
 1
-00:00:00,000 --> 00:00:10,424
-Welcome to CBE STEM Academy, Grade Seven Integrated Science. Today we explore the female reproductive system.
+00:00:00,000 --> 00:00:10,083
+Welcome to NATRIUM ACADEMY, Grade Seven Integrated Science. Today we explore the female reproductive system.
 
 2
-00:00:10,424 --> 00:00:20,000
+00:00:10,083 --> 00:00:20,000
 You will identify its main organs, explain their functions, and follow an egg after ovulation.
 
 3

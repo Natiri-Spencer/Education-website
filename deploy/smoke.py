@@ -28,7 +28,7 @@ for path in ("/", "/about/", "/virtual-labs/", "/virtual-labs/grade/7/",
     with fetch(path) as response:
         assert response.status == 200, path
         assert response.headers.get("Strict-Transport-Security"), "HSTS missing"
-        assert b"CBE STEM ACADEMY" in response.read(), path
+        assert b"NATRIUM ACADEMY" in response.read(), path
 with fetch("/educations/grade-7/integrated-science/living-things-and-environment/implantation-and-pregnancy/media/video/",
            {"Range": "bytes=0-31"}) as response:
     assert response.status == 206 and len(response.read()) == 32, "Lesson seeking failed"

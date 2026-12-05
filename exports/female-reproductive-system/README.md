@@ -1,6 +1,6 @@
 # Female Reproductive System — Grade 7
 
-A five-minute, narrated 1920 × 1080 / 24 fps lesson for CBE STEM ACADEMY.
+A five-minute, narrated 1920 × 1080 / 24 fps lesson for NATRIUM ACADEMY.
 
 - Main video: `female-reproductive-system-grade7-5min.mp4`
 - Audio: `narration.wav`

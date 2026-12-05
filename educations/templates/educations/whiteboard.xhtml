@@ -1,6 +1,6 @@
 {% extends "educations/whiteboard_base.xhtml" %}
 {% load static %}
-{% block title %}Whiteboard | CBE STEM ACADEMY{% endblock %}
+{% block title %}Whiteboard | NATRIUM ACADEMY{% endblock %}
 {% block body_class %}whiteboard-body{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'educations/vendor/katex/katex.min.css' %}"><link rel="stylesheet" href="{% static 'educations/whiteboard.css' %}?v=documents-19"><link rel="stylesheet" href="{% static 'educations/whiteboard_workspace.css' %}?v=2">{% endblock %}
 {% block content %}
@@ -48,7 +48,7 @@
       <button data-wb-panel="uploads" aria-expanded="false" title="Uploads"><span data-wb-icon="upload"></span><span>Uploads</span></button>
       <button data-wb-panel="tools" aria-expanded="false" title="Drawing tools"><span data-wb-icon="pencil"></span><span>Tools</span></button>
       <button data-wb-panel="projects" aria-expanded="false" title="Saved boards"><span data-wb-icon="folder"></span><span>Projects</span></button>
-      <div class="wb-rail-bottom"><a href="{% url 'home' %}" title="Back to CBE STEM ACADEMY" aria-label="Back to CBE STEM ACADEMY"><span data-wb-icon="home"></span></a></div>
+      <div class="wb-rail-bottom"><a href="{% url 'home' %}" title="Back to NATRIUM ACADEMY" aria-label="Back to NATRIUM ACADEMY"><span data-wb-icon="home"></span></a></div>
     </nav>
     <aside id="wb-panel" class="wb-panel" aria-label="Whiteboard options" hidden>
       <div class="wb-panel-heading"><h2 id="wb-panel-title">Tools</h2><button id="wb-panel-close" class="wb-icon-button" aria-label="Close options"><span data-wb-icon="close"></span></button></div>

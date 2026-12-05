@@ -1,4 +1,4 @@
-{% extends "educations/base.xhtml" %}{% block title %}{{ title }} | CBE STEM ACADEMY{% endblock %}{% block content %}<section class="academy-card academy-form">
+{% extends "educations/base.xhtml" %}{% block title %}{{ title }} | NATRIUM ACADEMY{% endblock %}{% block content %}<section class="academy-card academy-form">
 <h1>{{ title }}</h1>
 <p>{{ text }}</p>{% if local_email_preview %}<p class="alert alert-info">Email delivery is not connected in this local preview. Approval and recovery messages are written to the development server output.</p>{% endif %}{% if form %}<form method="post">{% csrf_token %}{{ form.as_div }}<button class="btn btn-lime" type="submit">{{ button|default:"Continue" }}</button>
 </form>{% endif %}{% if resend_url %}<p>

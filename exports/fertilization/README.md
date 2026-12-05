@@ -1,6 +1,6 @@
 # Fertilisation: The Sperm's Journey — Grade 7
 
-A five-minute Integrated Science lesson for CBE STEM ACADEMY, with simple narration, visible captions, a detailed human reproductive-system cutaway and a magnified egg-cell illustration.
+A five-minute Integrated Science lesson for NATRIUM ACADEMY, with simple narration, visible captions, a detailed human reproductive-system cutaway and a magnified egg-cell illustration.
 
 ## Deliverables
 

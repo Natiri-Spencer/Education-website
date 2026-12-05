@@ -80,22 +80,22 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y restic
-          sudo ln -s "$GITHUB_WORKSPACE" /opt/cbe-stem-academy
+          sudo ln -s "$GITHUB_WORKSPACE" /opt/natrium-academy
           python3 - <<'PY'
           import os,secrets
           from pathlib import Path
           root=Path(os.environ['RUNNER_TEMP'])
           (root/'restic-password').write_text(secrets.token_urlsafe(48))
-          (root/'backup-env').write_text('RESTIC_REPOSITORY='+str(root/'restic-repo')+'\nRESTIC_PASSWORD_FILE=/etc/cbe-restic-password\nAWS_ACCESS_KEY_ID=ci-test-only\nAWS_SECRET_ACCESS_KEY=ci-test-only\nAWS_DEFAULT_REGION=auto\n')
+          (root/'backup-env').write_text('RESTIC_REPOSITORY='+str(root/'restic-repo')+'\nRESTIC_PASSWORD_FILE=/etc/natrium-restic-password\nAWS_ACCESS_KEY_ID=ci-test-only\nAWS_SECRET_ACCESS_KEY=ci-test-only\nAWS_DEFAULT_REGION=auto\n')
           PY
-          sudo install -m 600 "$RUNNER_TEMP/restic-password" /etc/cbe-restic-password
-          sudo install -m 600 "$RUNNER_TEMP/backup-env" /etc/cbe-backups.env
-          sudo bash -c 'set -a; source /etc/cbe-backups.env; set +a; restic init'
-          sudo cp /etc/cbe-backups.env /etc/cbe-backups.good.env
-          printf '\nRESTIC_REPOSITORY=/tmp/cbe-intentionally-missing-repository\n' | sudo tee -a /etc/cbe-backups.env >/dev/null
+          sudo install -m 600 "$RUNNER_TEMP/restic-password" /etc/natrium-restic-password
+          sudo install -m 600 "$RUNNER_TEMP/backup-env" /etc/natrium-backups.env
+          sudo bash -c 'set -a; source /etc/natrium-backups.env; set +a; restic init'
+          sudo cp /etc/natrium-backups.env /etc/natrium-backups.good.env
+          printf '\nRESTIC_REPOSITORY=/tmp/natrium-intentionally-missing-repository\n' | sudo tee -a /etc/natrium-backups.env >/dev/null
           if sudo bash deploy/backup.sh; then echo "Expected backup failure was not detected"; exit 1; fi
           docker compose --env-file .env.production exec -T web python -c "from pathlib import Path; assert not Path('/app/runtime/read-only').exists(); import json; assert json.loads(Path('/app/runtime/backup-status.json').read_text())['failed']"
-          sudo cp /etc/cbe-backups.good.env /etc/cbe-backups.env
+          sudo cp /etc/natrium-backups.good.env /etc/natrium-backups.env
           sudo bash deploy/backup.sh
           sudo bash deploy/restore-drill.sh
           docker compose --env-file .env.production exec -T web python -c "from pathlib import Path; assert Path('/app/runtime/restore-success.txt').exists(); assert not Path('/app/runtime/restore-failed').exists()"

@@ -25,7 +25,7 @@
         pdf.addFileToVFS('NotebookSans.ttf', font);
         pdf.addFont('NotebookSans.ttf', 'NotebookSans', 'normal');
         pdf.setFont('NotebookSans');
-        pdf.setProperties({title, subject:'Learner practical notebook', creator:'CBE STEM Academy'});
+        pdf.setProperties({title, subject:'Learner practical notebook', creator:'NATRIUM ACADEMY'});
         const left=18, width=174, bottom=276;
         let y=20;
         const normalize=value=>String(value ?? '').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
@@ -39,7 +39,7 @@
             }
             y+=2;
         }
-        write('CBE STEM ACADEMY | PRACTICAL NOTEBOOK',10,[30,91,91]);
+        write('NATRIUM ACADEMY | PRACTICAL NOTEBOOK',10,[30,91,91]);
         write(title,19);
         write('Name: ____________________   Class: __________   Date: __________',10);
         y+=3;

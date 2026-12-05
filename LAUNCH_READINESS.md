@@ -1,6 +1,6 @@
 # Launch features and remaining operator steps
 
-Prepared 3 November 2026 for CBE STEM ACADEMY. The target is about 200 registered learners, with a supervised trial before expanding. This document records technical work separately from actions that require the owner, teachers, service accounts or Kenyan privacy review. No domain, business registration, paid server or external email account has been purchased.
+Prepared 3 November 2026; branding and ownership details updated 5 December 2026 for NATRIUM ACADEMY. The registered domain is `natriumacademy.co.ke`, and the HostPinnacle VPS has been purchased. The target is about 200 registered learners, with a supervised trial before expanding. This document records technical work separately from actions that require the owner, teachers, service accounts or Kenyan privacy review. See DEPLOYMENT.md for the current hosting setup.
 
 ## Implemented locally
 
@@ -47,33 +47,33 @@ Record reviewer, date, conclusions, outstanding actions and evidence privately i
 
 ## Encrypted backups and monthly restoration
 
-Deploy the repository to `/opt/cbe-stem-academy`. Install Docker Compose, restic, bash, util-linux/flock and systemd on the Ubuntu server. Keep the PostgreSQL, media, private_work, runtime and certificate volumes persistent. Choose a private Cloudflare R2 bucket and a bucket-scoped credential. Do not enable a public bucket endpoint.
+Deploy the repository to `/opt/natrium-academy`. Install Docker Compose, restic, bash, util-linux/flock and systemd on the Ubuntu server. Keep the PostgreSQL, media, private_work, runtime and certificate volumes persistent. Choose a private Cloudflare R2 bucket and a bucket-scoped credential. Do not enable a public bucket endpoint.
 
-Create `/etc/cbe-backups.env` owned by root with mode 600, containing the following settings, filled privately:
+Create `/etc/natrium-backups.env` owned by root with mode 600, containing the following settings, filled privately:
 
 ```text
 RESTIC_REPOSITORY=s3:https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com/YOUR_PRIVATE_BUCKET
-RESTIC_PASSWORD_FILE=/etc/cbe-restic-password
+RESTIC_PASSWORD_FILE=/etc/natrium-restic-password
 AWS_ACCESS_KEY_ID=YOUR_BUCKET_SCOPED_KEY
 AWS_SECRET_ACCESS_KEY=YOUR_BUCKET_SCOPED_SECRET
 AWS_DEFAULT_REGION=auto
 ```
 
-Generate a strong separate restic password in `/etc/cbe-restic-password` (mode 600) and keep a recovery copy outside the server. Never store it only in the backup it decrypts. Initialise the restic repository once using these environment variables; do not run init repeatedly against an existing repository.
+Generate a strong separate restic password in `/etc/natrium-restic-password` (mode 600) and keep a recovery copy outside the server. Never store it only in the backup it decrypts. Initialise the restic repository once using these environment variables; do not run init repeatedly against an existing repository.
 
 Install and enable the services/timers:
 
 ```sh
-sudo cp deploy/cbe-backup.service deploy/cbe-backup.timer deploy/cbe-restore.service deploy/cbe-restore.timer /etc/systemd/system/
+sudo cp deploy/natrium-backup.service deploy/natrium-backup.timer deploy/natrium-restore.service deploy/natrium-restore.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now cbe-backup.timer cbe-restore.timer
-sudo systemctl start cbe-backup.service
-sudo systemctl start cbe-restore.service
+sudo systemctl enable --now natrium-backup.timer natrium-restore.timer
+sudo systemctl start natrium-backup.service
+sudo systemctl start natrium-restore.service
 ```
 
 Backups run at **02:00 Africa/Nairobi daily**. They briefly pause web writes, dump PostgreSQL, copy public/private files, record the code revision and model counts/file hashes, and encrypt the coordinated snapshot using restic. Thirty daily snapshots are retained. Cleanup releases the write pause after success or failure; systemd's stop hook provides an additional release after a timeout. Offline learning-work changes remain queued; other forms may need resubmitting. If the Docker daemon is unavailable, recovery waits until the daemon is restored; the website readiness monitor also detects that outage.
 
-The monthly drill restores into the separate `cbe-restore-drill` Compose project. It publishes no ports, never starts its proxy and never replaces the production database. It checks model counts, snapshot integrity, restored public/private file hashes and references, and internal readiness. It removes only the drill project's volumes afterwards. Keep the code/image revision compatible with the snapshot. Failed drills mark operations health as needing attention.
+The monthly drill restores into the separate `natrium-restore-drill` Compose project. It publishes no ports, never starts its proxy and never replaces the production database. It checks model counts, snapshot integrity, restored public/private file hashes and references, and internal readiness. It removes only the drill project's volumes afterwards. Keep the code/image revision compatible with the snapshot. Failed drills mark operations health as needing attention.
 
 Recovery target: one working day, with up to 24 hours of recent server changes potentially lost. Browser-only unsent work is not in a server backup. R2 free allowances are usage-dependent; monitor storage/operations and approve any spending change before relying on a larger allowance.
 

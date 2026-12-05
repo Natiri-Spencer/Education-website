@@ -37,7 +37,7 @@ function side(scene,t,cue){
 function render(t){
  let index=cues.findIndex(c=>t>=c.start&&t<c.end);if(index<0)index=cues.length-1;
  const cue=cues[index],scene=story[cue.chapter];g.resetTransform();g.fillStyle=C.bg;g.fillRect(0,0,W,H);g.scale(1.5,1.5);
- text('CBE STEM ACADEMY · GRADE 7 INTEGRATED SCIENCE',35,30,14,C.teal);text(`${cue.chapter+1} / ${story.length}`,1245,30,14,C.muted,'right');text(scene.title,35,75,30);text('LIVING THINGS AND ENVIRONMENT · VIDEO 5 · ADOLESCENCE',35,105,13,C.muted);
+ text('NATRIUM ACADEMY · GRADE 7 INTEGRATED SCIENCE',35,30,14,C.teal);text(`${cue.chapter+1} / ${story.length}`,1245,30,14,C.muted,'right');text(scene.title,35,75,30);text('LIVING THINGS AND ENVIRONMENT · VIDEO 5 · ADOLESCENCE',35,105,13,C.muted);
  rect(35,125,805,460,'#102138');rect(860,125,385,460);g.save();g.beginPath();g.roundRect(36,126,803,458,11);g.clip();drawVisual(scene,t);g.restore();side(scene,t,cue);
  rect(35,601,1210,83);const caption=wrap(cue.text,1150,21);if(caption.length>3)throw Error('Caption overflow');const y=643-(caption.length-1)*13;caption.forEach((s,i)=>text(s,640,y+i*26,21,C.text,'center'));
  text('Teaching diagrams: changes are gradual, proportions illustrative, and individual bodies vary.',35,705,10,C.muted);text('References: NIH · NHS · Sydney Children’s Hospitals · UNICEF',1245,705,10,C.muted,'right');rect(35,713,1210,4,'#294057',0);rect(35,713,1210*t/300,4,C.teal,0);

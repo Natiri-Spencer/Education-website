@@ -1,6 +1,6 @@
 # Male Reproductive System — Grade 7
 
-A five-minute narrated lesson for CBE STEM ACADEMY, using simple language, a realistic human pelvic cutaway illustration and animated sperm transport.
+A five-minute narrated lesson for NATRIUM ACADEMY, using simple language, a realistic human pelvic cutaway illustration and animated sperm transport.
 
 ## Files
 

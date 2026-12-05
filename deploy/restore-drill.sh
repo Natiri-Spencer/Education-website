@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-cd /opt/cbe-stem-academy
-source /etc/cbe-backups.env
+cd /opt/natrium-academy
+source /etc/natrium-backups.env
 export RESTIC_REPOSITORY RESTIC_PASSWORD_FILE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
 export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-auto}"
-exec 9>/var/lock/cbe-backup.lock
+exec 9>/var/lock/natrium-backup.lock
 flock -w 900 9 || exit 1
-mkdir -p /var/lib/cbe-backups
-target=$(mktemp -d /var/lib/cbe-backups/restore-XXXXXX)
+mkdir -p /var/lib/natrium-backups
+target=$(mktemp -d /var/lib/natrium-backups/restore-XXXXXX)
 # Project name isolates volumes and containers; the proxy is never started.
-drill=(docker compose --env-file .env.production -p cbe-restore-drill -f compose.yaml -f deploy/compose.restore.yaml)
+drill=(docker compose --env-file .env.production -p natrium-restore-drill -f compose.yaml -f deploy/compose.restore.yaml)
 drill_success=0
 cleanup(){
  docker compose --env-file .env.production exec -T web python -c "from pathlib import Path; p=Path('/app/runtime/restore-failed'); p.unlink(missing_ok=True) if '$drill_success'=='1' else p.touch()" || true
- "${drill[@]}" down -v; case "$target" in /var/lib/cbe-backups/restore-*) rm -rf -- "$target";; esac; }
+ "${drill[@]}" down -v; case "$target" in /var/lib/natrium-backups/restore-*) rm -rf -- "$target";; esac; }
 trap cleanup EXIT
 restic check
-restic restore latest --tag cbe-daily --target "$target"
+restic restore latest --tag natrium-daily --target "$target"
 dump=$(find "$target" -name database.dump -type f -print -quit)
 test -n "$dump"
 snapshot=$(dirname "$dump")

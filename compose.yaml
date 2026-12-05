@@ -1,7 +1,7 @@
-name: cbe-stem-academy
+name: natrium-academy
 
 x-app: &app
-  image: cbe-stem-academy:${APP_VERSION:-local}
+  image: natrium-academy:${APP_VERSION:-local}
   build: .
   env_file:
     - .env.production

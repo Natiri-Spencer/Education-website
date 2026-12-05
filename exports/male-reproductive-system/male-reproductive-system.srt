@@ -1,9 +1,9 @@
 1
-00:00:00,000 --> 00:00:10,289
-Welcome to CBE STEM Academy, Grade Seven Integrated Science. Today we learn about the male reproductive system.
+00:00:00,000 --> 00:00:09,948
+Welcome to NATRIUM ACADEMY, Grade Seven Integrated Science. Today we learn about the male reproductive system.
 
 2
-00:00:10,289 --> 00:00:20,000
+00:00:09,948 --> 00:00:20,000
 We will name its main parts, explain their jobs, and follow the route taken by sperm.
 
 3

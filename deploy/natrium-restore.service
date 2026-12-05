@@ -1,0 +1,9 @@
+[Unit]
+Description=NATRIUM monthly isolated restoration drill
+After=docker.service network-online.target
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/natrium-academy
+ExecStart=/bin/bash /opt/natrium-academy/deploy/restore-drill.sh
+TimeoutStartSec=30min
+UMask=0077
