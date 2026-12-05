@@ -37,7 +37,9 @@ class CourseModuleTests(TestCase):
         self.course.save()
         catalog = self.client.get(reverse("educations:course_catalog"))
         detail = self.client.get(self.course.get_absolute_url())
-        self.assertContains(catalog, "Classes for Grades")
+        self.assertContains(catalog, "Python classes coming soon")
+        self.assertNotContains(catalog, "View class")
+        self.assertNotContains(catalog, self.course.title)
         self.assertContains(detail, self.module.get_absolute_url())
         self.assertContains(detail, "Start class")
         for response in (catalog, detail):
@@ -141,13 +143,12 @@ class HomePageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
 
-    def test_design_samples_page_loads(self):
-        response = self.client.get(reverse("design_samples"))
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "A · Resource library")
-        self.assertContains(response, "B · Curriculum pathway")
-        self.assertContains(response, "C · Digital classroom")
+    def test_design_samples_page_is_removed(self):
+        self.assertEqual(self.client.get("/design-samples/").status_code, 404)
+        response = self.client.get("/")
+        self.assertNotContains(response, "Design samples")
+        self.assertNotContains(response, "/design-samples/")
+        self.assertContains(response, "Python classes · Coming soon")
 
     def test_grades_are_sorted_numerically(self):
         Grade.objects.create(name="Grade 10")

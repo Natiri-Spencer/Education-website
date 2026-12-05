@@ -85,14 +85,7 @@ def course_module(request, slug, module_id):
 
 
 def course_catalog(request):
-    courses = ShortCourse.objects.filter(
-        is_published=True,
-        subject__grade__name__in=("Grade 7", "Grade 8", "Grade 9"),
-    ).select_related("subject", "subject__grade")
-    courses_by_grade = {f"Grade {number}": [] for number in range(7, 10)}
-    for course in courses:
-        courses_by_grade[course.subject.grade.name].append(course)
-    return render(request, "educations/course_catalog.xhtml", {"courses_by_grade": courses_by_grade})
+    return render(request, "educations/course_catalog.xhtml")
 
 
 def course_detail(request, slug):
@@ -165,10 +158,6 @@ def mpesa_callback(request):
         enrollment.save(update_fields=["status", "mpesa_receipt", "updated_at"])
 
     return JsonResponse({"ResultCode": 0, "ResultDesc": "Accepted"})
-
-
-def design_samples(request):
-    return render(request, "educations/layout_samples.xhtml")
 
 
 def grade_resources(request, grade_id):

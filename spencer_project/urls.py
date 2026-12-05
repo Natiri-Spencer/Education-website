@@ -32,7 +32,6 @@ urlpatterns = [
     path('virtual-labs/', education_views.virtual_labs, name='virtual_labs'),
     path('virtual-labs/grade/<int:grade>/', education_views.virtual_labs, name='virtual_labs_grade'),
     path('payments/mpesa/callback/', education_views.mpesa_callback, name='mpesa_callback'),
-    path('design-samples/', education_views.design_samples, name='design_samples'),
     path('accounts/', include('accounts.urls')),  # accounts/ → same homepage + other routes
     path('educations/', include('educations.urls')),  # educations/ → same homepage + other routes
 

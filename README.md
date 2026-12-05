@@ -168,13 +168,13 @@ node --test educations/js_tests/whiteboard.test.cjs educations/js_tests/whiteboa
 .\Scripts\python.exe tools/check_ink_endpoint.py
 ```
 
-An online learning website for CBC learners. Students can find learning materials, join Classes, and explore virtual science labs.
+An online learning website for CBC learners. Students can find learning materials and explore virtual science labs. Python classes are coming soon.
 
 ## 🚀 Features
 
 - Browse learning materials by grade and subject.
 - View PDF, video, and image resources.
-- Explore STEM Classes for Grades 7–9 without a payment step.
+- See the upcoming Python classes announcement on the Classes page.
 - Let staff manage courses and learning materials through the admin site.
 - Explore virtual labs for Grades 7–9.
 

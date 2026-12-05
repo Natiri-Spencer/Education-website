@@ -62,7 +62,6 @@
           </ul>
 
           <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="{% url 'design_samples' %}">Design samples</a></li>
             {% if user.is_authenticated %}
               {% if user.is_staff %}
                 <li class="nav-item"><a class="nav-link" href="{% url 'educations:upload_pdf' %}">Add PDF</a></li>
