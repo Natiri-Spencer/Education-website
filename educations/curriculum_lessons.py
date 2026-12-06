@@ -1,11 +1,46 @@
 """Versioned video lessons grouped by grade, subject and curriculum strand."""
 from pathlib import Path
+from mimetypes import guess_type
 import re
 
 from django.conf import settings
-from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
-from django.shortcuts import render
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseForbidden, StreamingHttpResponse
+from django.shortcuts import get_object_or_404, render
+from django.utils.cache import patch_vary_headers
+from django.utils.http import content_disposition_header
 from django.views.decorators.http import require_safe
+from .video_access import can_download_videos
+
+
+@require_safe
+def diffusion_asset(request, kind):
+    assets = {
+        'video': ('diffusion-cold-water-30s.mp4', 'video/mp4'),
+        'webm': ('diffusion-cold-water-30s.webm', 'video/webm'),
+    }
+    root = Path(settings.BASE_DIR) / 'educations' / 'static' / 'educations' / 'videos'
+    return _asset_response(request, kind, root, assets)
+
+
+@require_safe
+def uploaded_video_asset(request, pk):
+    from .models import VideoResource
+    video = get_object_or_404(VideoResource, pk=pk)
+    if not video.video_file:
+        raise Http404
+    path = Path(video.video_file.path)
+    content_type = guess_type(path.name)[0]
+    if not content_type or not content_type.startswith('video/'):
+        raise Http404
+    return _asset_response(request, 'video', path.parent, {
+        'video': (path.name, content_type),
+    })
+
+
+def _private_video_response(response):
+    response['Cache-Control'] = 'private, no-store'
+    patch_vary_headers(response, ['Cookie'])
+    return response
 
 
 @require_safe
@@ -149,10 +184,14 @@ def reproductive_system_asset(request, system, kind):
 
 
 def _asset_response(request, kind, root, assets):
-    # Only allow-listed lesson files are public; URL input never becomes a file path.
+    # Only allow-listed assets are served; URL input never becomes a file path.
     if kind not in assets:
         raise Http404
     filename, content_type = assets[kind]
+    is_video = kind == 'video' or content_type.startswith('video/')
+    download = 'download' in request.GET
+    if is_video and download and not can_download_videos(request.user):
+        return _private_video_response(HttpResponseForbidden('Video downloads are available to administrators only.'))
     path = root / filename
     if not path.is_file():
         raise Http404
@@ -170,14 +209,15 @@ def _asset_response(request, kind, root, assets):
         if start is None or end is None or not 0 <= start <= end < size:
             response = HttpResponse(status=416)
             response['Content-Range'] = f'bytes */{size}'
-            return response
+            return _private_video_response(response) if is_video else response
         response = StreamingHttpResponse(_file_chunks(path, start, end - start + 1),
                                          status=206, content_type=content_type)
         response['Content-Length'] = str(end - start + 1)
         response['Content-Range'] = f'bytes {start}-{end}/{size}'
     else:
         response = FileResponse(path.open('rb'), content_type=content_type,
-                                as_attachment=request.GET.get('download') == '1', filename=filename)
+                                as_attachment=download, filename=filename)
+    response['Content-Disposition'] = content_disposition_header(download, filename)
     response['Accept-Ranges'] = 'bytes'
     response['X-Content-Type-Options'] = 'nosniff'
-    return response
+    return _private_video_response(response) if is_video else response

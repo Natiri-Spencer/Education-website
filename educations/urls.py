@@ -7,10 +7,13 @@ from . import whiteboard_offline
 from .curriculum_lessons import fertilization_lesson, fertilization_asset, pregnancy_lesson, pregnancy_asset, adolescence_lesson, adolescence_asset
 from .curriculum_lessons import reproductive_system_lesson, reproductive_system_asset
 from .curriculum_lessons import microscope_assembly_lesson, microscope_assembly_asset
+from .curriculum_lessons import diffusion_asset, uploaded_video_asset
 
 app_name = 'educations'
 
 urlpatterns = [
+    path('grade-8/integrated-science/diffusion/media/<slug:kind>/', diffusion_asset, name='diffusion_asset'),
+    path('videos/<int:pk>/media/', uploaded_video_asset, name='uploaded_video_asset'),
     path('grade-8/integrated-science/force-and-energy/pressure-in-liquids/', TemplateView.as_view(template_name='educations/liquid_pressure.xhtml'), name='liquid_pressure_lab'),
     path('grade-8/integrated-science/force-and-energy/pressure-in-solids/', TemplateView.as_view(template_name='educations/solid_pressure.xhtml'), name='solid_pressure_lab'),
     path('grade-8/integrated-science/living-things-and-environment/plant-cell-model/', TemplateView.as_view(template_name='educations/cell_builder.xhtml', extra_context={'cell_kind': 'plant'}), name='plant_cell_builder_lab'),

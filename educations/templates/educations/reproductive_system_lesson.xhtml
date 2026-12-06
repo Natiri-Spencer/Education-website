@@ -13,12 +13,12 @@
     <div class="row g-4">
         <section class="col-lg-8" aria-labelledby="watch-title">
             <h2 id="watch-title" class="h4">Watch the animation</h2>
-            <video class="w-100 rounded bg-dark" style="aspect-ratio:16/9" controls playsinline preload="metadata" poster="{% url asset_route kind='poster' %}" aria-label="{{ lesson.title }} animation with narration and visible captions">
+            <video class="w-100 rounded bg-dark" style="aspect-ratio:16/9" controls{% if not can_download_videos %} controlslist="nodownload"{% endif %} playsinline preload="metadata" poster="{% url asset_route kind='poster' %}" aria-label="{{ lesson.title }} animation with narration and visible captions">
                 <source src="{% url asset_route kind='video' %}" type="video/mp4">
                 <track kind="captions" src="{% url asset_route kind='captions' %}" srclang="en" label="English">
-                Your browser does not support video playback. Use the download link below.
+                Your browser does not support video playback. Please use a modern browser.
             </video>
-            <p class="mt-2"><a href="{% url asset_route kind='video' %}?download=1" download>Download video</a></p>
+            {% if can_download_videos %}<p class="mt-2"><a href="{% url asset_route kind='video' %}?download=1" download>Download video</a></p>{% endif %}
             <h2 class="h4 mt-4">Listen to the lesson</h2>
             <audio class="w-100" controls preload="none" aria-label="{{ lesson.title }} narration"><source src="{% url asset_route kind='audio' %}" type="{{ lesson.audio.1 }}"></audio>
             <p class="mt-2"><a href="{% url asset_route kind='audio' %}?download=1" download>Download audio</a></p>

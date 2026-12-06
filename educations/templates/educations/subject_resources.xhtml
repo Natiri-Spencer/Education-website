@@ -35,11 +35,11 @@
     <ul class="list-group mb-4">
         {% for video in resources.videos %}
             <li class="list-group-item">
-                <video class="w-100 mb-2" controls preload="none">
-                    <source src="{{ video.video_file.url }}">
+                <video class="w-100 mb-2" controls{% if not can_download_videos %} controlslist="nodownload"{% endif %} preload="none">
+                    <source src="{% url 'educations:uploaded_video_asset' pk=video.pk %}">
                     Your browser does not support video playback.
                 </video>
-                <a href="{{ video.video_file.url }}" class="text-decoration-none" download>{{ video.title }}</a>
+                {% if can_download_videos %}<a href="{% url 'educations:uploaded_video_asset' pk=video.pk %}?download=1" class="text-decoration-none" download>{{ video.title }}</a>{% else %}<span>{{ video.title }}</span>{% endif %}
             </li>
         {% empty %}
             <li class="list-group-item text-muted">No videos available.</li>

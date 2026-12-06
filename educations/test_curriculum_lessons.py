@@ -44,7 +44,8 @@ class FertilizationLessonTests(TestCase):
         for system in ('female', 'male'):
             self.assertContains(response, reverse(f'educations:{system}_system_lesson'))
             self.assertNotContains(response, f'/media/videos/{system}-reproductive-system-grade7-')
-        self.assertContains(response, '/media/videos/other-science.mp4')
+        other = VideoResource.objects.get(title='Other science lesson')
+        self.assertContains(response, reverse('educations:uploaded_video_asset', args=[other.pk]))
         self.assertEqual(VideoResource.objects.filter(subject=subject).count(), 3)
 
     def test_adolescence_lesson_grade_placement_and_playback(self):

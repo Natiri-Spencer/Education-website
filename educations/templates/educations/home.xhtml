@@ -19,8 +19,8 @@
         <div class="featured-lesson">
             {% if videos %}
                 <div class="featured-label">FEATURED LESSON <span>VIDEO</span></div>
-                <video class="featured-video" controls preload="metadata" aria-label="Featured lesson: {{ videos.0.title }}">
-                    <source src="{{ videos.0.video_file.url }}">
+                <video class="featured-video" controls{% if not can_download_videos %} controlslist="nodownload"{% endif %} preload="metadata" aria-label="Featured lesson: {{ videos.0.title }}">
+                    <source src="{% url 'educations:uploaded_video_asset' pk=videos.0.pk %}">
                     Your browser does not support video playback.
                 </video>
                 <div class="featured-caption">
@@ -93,7 +93,7 @@
                 <div class="resource-panel h-100">
                     <div class="resource-panel-heading"><span class="resource-icon video-icon">▶</span><a href="{% url 'educations:video_list' %}">All videos ↗</a></div>
                     {% for video in videos %}
-                        <a class="resource-row" href="{{ video.video_file.url }}">
+                        <a class="resource-row" href="{% url 'educations:uploaded_video_asset' pk=video.pk %}">
                             <span><strong>{{ video.title }}</strong><small>{{ video.subject.name }}</small></span><span class="row-arrow">↗</span>
                         </a>
                     {% empty %}

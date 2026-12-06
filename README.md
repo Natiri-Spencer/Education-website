@@ -178,6 +178,8 @@ An online learning website for CBC learners. Students can find learning material
 - Let staff manage courses and learning materials through the admin site.
 - Explore virtual labs for Grades 7–9.
 
+Virtual-lab and resource-library video download links require a signed-in, active staff/admin account. Learners, parents and guests can still play and seek videos. Download requests are checked on the server, including range and HEAD requests, and non-admin players hide the native download control in supporting browsers. Playback streams remain copyable through browser capture or screen recording.
+
 ## 🧪 Virtual Labs
 
 - Choose Grade 7, 8, or 9 to open its lab dashboard.

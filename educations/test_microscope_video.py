@@ -42,7 +42,6 @@ class MicroscopeAssemblyVideoTests(TestCase):
         self.assertEqual(poster['Content-Type'], 'image/png')
         poster.close()
         download = self.client.get(video + '?download=1')
-        self.assertEqual(download.status_code, 200)
-        self.assertIn('attachment', download['Content-Disposition'])
+        self.assertEqual(download.status_code, 403)
         download.close()
         self.assertEqual(self.client.get(reverse('educations:microscope_assembly_asset', kwargs={'kind': 'unknown'})).status_code, 404)

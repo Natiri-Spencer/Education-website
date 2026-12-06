@@ -1,10 +1,10 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const model=require('../static/educations/grade8_model.js'),visuals=require('../static/educations/grade8_visuals.js'),{createStore}=require('../static/educations/lab_notebook_store.js');
-function lab(storage=new Map(),media=false){
+function lab(storage=new Map(),media=false,downloads=false){
  const nodes={},queue=new Map();let now=0,sequence=0;
  class Element{constructor(){this.children=[];this.dataset={};this.events={};this.attrs={};this.value='';this.hidden=false;this.selectedOptions=[{textContent:'Selected setup'}];this.classList={add(){},remove(){}};}addEventListener(k,fn){this.events[k]=fn;}click(){this.events.click?.({});}append(...children){this.children.push(...children);}replaceChildren(...children){this.children=children;}setAttribute(k,v){this.attrs[k]=v;}getAttribute(k){return this.attrs[k];}querySelectorAll(){return this.children;}focus(){}insertRow(){const row=new Element();row.insertCell=()=>{const c=new Element();row.append(c);return c;};this.append(row);return row;}createTHead(){const head=new Element();this.append(head);return head;}createTBody(){const body=new Element();this.append(body);return body;}}
  const get=id=>nodes[id]??=new Element(),buttons=Object.keys(model.labs).map(id=>Object.assign(new Element(),{dataset:{g8Open:id}})),store=createStore({getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)});get('g8-speed').value='1';if(media){const video=get('g8-diffusion-video');video.currentTime=0;video.paused=true;video.play=()=>{video.paused=false;video.events.play?.();return Promise.resolve();};video.pause=()=>{video.paused=true;video.events.pause?.();};}
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../static/educations/grade8_labs.js'),'utf8'),{window:{Grade8Science:model,Grade8Visuals:visuals,Grade7Notebooks:store},document:{getElementById:get,querySelectorAll:()=>buttons,querySelector:selector=>buttons.find(b=>selector.includes('"'+b.dataset.g8Open+'"')),createElement:()=>new Element(),body:new Element()},performance:{now:()=>now},requestAnimationFrame:fn=>{queue.set(++sequence,fn);return sequence;},cancelAnimationFrame:id=>queue.delete(id)});
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../static/educations/grade8_labs.js'),'utf8'),{window:{Grade8Science:model,Grade8Visuals:visuals,Grade7Notebooks:store},document:{getElementById:id=>id==='g8-video-download'&&!downloads?null:get(id),querySelectorAll:()=>buttons,querySelector:selector=>buttons.find(b=>selector.includes('"'+b.dataset.g8Open+'"')),createElement:()=>new Element(),body:new Element()},performance:{now:()=>now},requestAnimationFrame:fn=>{queue.set(++sequence,fn);return sequence;},cancelAnimationFrame:id=>queue.delete(id)});
  function tick(ms=20000){now+=ms;const pending=[...queue.values()];queue.clear();pending.forEach(fn=>fn(now));}
  function open(id){buttons.find(b=>b.dataset.g8Open===id).click();assert.equal(get('g8-lesson').hidden,true);assert.equal(get('g8-lab').hidden,false);}
  function assemble(){for(const id of model.required(buttons.find(b=>model.labs[b.dataset.g8Open].title===get('g8-experiment-title').textContent).dataset.g8Open,get('g8-osmosis-mode').value||'potato'))get('g8-bench').events.drop({preventDefault(){},dataTransfer:{getData:()=> 'g8:'+id}});}
@@ -137,6 +137,12 @@ test('diffusion uses native video playback and unlocks the notebook when the vid
  video.currentTime=20;video.events.timeupdate();assert(a.get('g8-record').disabled);
  a.get('g8-pause').click();assert.equal(video.paused,true);a.get('g8-pause').click();assert.equal(video.paused,false);
  video.currentTime=30;video.events.ended();assert.equal(a.get('g8-record').disabled,false);
+});
+
+test('diffusion shows the download control when it is provided for an administrator',()=>{
+ const a=lab(new Map(),true,true);a.open('diffusion');a.assemble();
+ for(let i=0;i<3;i++){a.get('g8-action').click();a.tick();}
+ assert.equal(a.get('g8-video-download').hidden,false);
 });
 
  test('oxygen completes from procedure controls without preloading shelf items',()=>{

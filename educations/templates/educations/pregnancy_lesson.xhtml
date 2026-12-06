@@ -13,12 +13,12 @@
     <div class="row g-4">
         <section class="col-lg-8" aria-labelledby="watch-title">
             <h2 id="watch-title" class="h4">Watch the animation</h2>
-            <video class="w-100 rounded bg-dark" style="aspect-ratio:16/9" controls playsinline preload="metadata" poster="{% url 'educations:pregnancy_asset' kind='poster' %}" aria-label="Implantation and pregnancy animation with narration and visible captions">
+            <video class="w-100 rounded bg-dark" style="aspect-ratio:16/9" controls{% if not can_download_videos %} controlslist="nodownload"{% endif %} playsinline preload="metadata" poster="{% url 'educations:pregnancy_asset' kind='poster' %}" aria-label="Implantation and pregnancy animation with narration and visible captions">
                 <source src="{% url 'educations:pregnancy_asset' kind='video' %}" type="video/mp4">
                 <track kind="captions" src="{% url 'educations:pregnancy_asset' kind='captions' %}" srclang="en" label="English">
-                Your browser does not support video playback. Use the download link below.
+                Your browser does not support video playback. Please use a modern browser.
             </video>
-            <p class="mt-2"><a href="{% url 'educations:pregnancy_asset' kind='video' %}?download=1" download>Download video</a></p>
+            {% if can_download_videos %}<p class="mt-2"><a href="{% url 'educations:pregnancy_asset' kind='video' %}?download=1" download>Download video</a></p>{% endif %}
             <h2 class="h4 mt-4">Listen to the lesson</h2>
             <audio class="w-100" controls preload="none" aria-label="Implantation and pregnancy narration"><source src="{% url 'educations:pregnancy_asset' kind='audio' %}" type="audio/mpeg"></audio>
             <p class="mt-2"><a href="{% url 'educations:pregnancy_asset' kind='audio' %}?download=1" download>Download audio</a></p>

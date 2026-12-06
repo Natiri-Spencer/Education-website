@@ -13,12 +13,12 @@
     <div class="row g-4">
         <section class="col-lg-8" aria-labelledby="watch-title">
             <h2 id="watch-title" class="h4">Watch how to build the microscope</h2>
-            <video class="w-100 rounded bg-dark" style="aspect-ratio:16/9" controls playsinline preload="metadata" poster="{% url 'educations:microscope_assembly_asset' kind='poster' %}" aria-label="Step-by-step microscope assembly, with English narration and captions">
+            <video class="w-100 rounded bg-dark" style="aspect-ratio:16/9" controls{% if not can_download_videos %} controlslist="nodownload"{% endif %} playsinline preload="metadata" poster="{% url 'educations:microscope_assembly_asset' kind='poster' %}" aria-label="Step-by-step microscope assembly, with English narration and captions">
                 <source src="{% url 'educations:microscope_assembly_asset' kind='video' %}" type="video/mp4">
                 <track kind="captions" src="{% url 'educations:microscope_assembly_asset' kind='captions' %}" srclang="en" label="English" default>
-                Your browser does not support video playback. Download the video below.
+                Your browser does not support video playback. Please use a modern browser.
             </video>
-            <p class="mt-2"><a href="{% url 'educations:microscope_assembly_asset' kind='video' %}?download=1" download>Download the video for later</a></p>
+            {% if can_download_videos %}<p class="mt-2"><a href="{% url 'educations:microscope_assembly_asset' kind='video' %}?download=1" download>Download the video for later</a></p>{% endif %}
             <a class="btn btn-success" href="{% url 'educations:microscope_lab' %}">Try building the microscope</a>
         </section>
         <aside class="col-lg-4" aria-labelledby="guide-title">
