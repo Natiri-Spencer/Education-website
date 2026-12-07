@@ -47,7 +47,22 @@ jobs:
           from pathlib import Path
           import secrets
           text = Path('.env.production.example').read_text()
-          text = text.replace('academy.example.com', 'localhost')
+          values = {
+              'SITE_DOMAIN': 'localhost',
+              'ACME_EMAIL': 'ci@example.org',
+              'DJANGO_ALLOWED_HOSTS': 'localhost',
+              'CSRF_TRUSTED_ORIGINS': 'https://localhost',
+          }
+          lines = text.splitlines()
+          replaced = set()
+          for index, line in enumerate(lines):
+              key, separator, _ = line.partition('=')
+              if separator and key in values:
+                  lines[index] = f'{key}={values[key]}'
+                  replaced.add(key)
+          if replaced != set(values):
+              raise SystemExit(f'Missing production settings: {sorted(set(values) - replaced)}')
+          text = '\n'.join(lines) + '\n'
           text = text.replace('DJANGO_SECRET_KEY=\n', 'DJANGO_SECRET_KEY=' + secrets.token_hex(32) + '\n')
           text = text.replace('POSTGRES_PASSWORD=\n', 'POSTGRES_PASSWORD=' + secrets.token_hex(32) + '\n')
           Path('.env.production').write_text(text)
