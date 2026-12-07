@@ -177,6 +177,8 @@ An online learning website for CBC learners. Students can find learning material
 - See the upcoming Python classes announcement on the Classes page.
 - Let staff manage courses and learning materials through the admin site.
 - Explore virtual labs for Grades 7–9.
+- Use the Grade 9 Mathematics scale-drawing lab to plot learner-chosen locations and measure true and compass bearings with a movable protractor.
+- Use the Grade 9 Mathematics coordinates-and-graphs lab to generate value tables, compare straight-line gradients, and save a downloadable investigation notebook.
 
 Virtual-lab and resource-library video download links require a signed-in, active staff/admin account. Learners, parents and guests can still play and seek videos. Download requests are checked on the server, including range and HEAD requests, and non-admin players hide the native download control in supporting browsers. Playback streams remain copyable through browser capture or screen recording.
 

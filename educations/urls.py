@@ -12,6 +12,8 @@ from .curriculum_lessons import diffusion_asset, uploaded_video_asset
 app_name = 'educations'
 
 urlpatterns = [
+    path('grade-9/mathematics/scale-drawing/', TemplateView.as_view(template_name='educations/grade9_bearings.xhtml'), name='scale_drawing_lab'),
+    path('grade-9/mathematics/coordinates-and-graphs/', TemplateView.as_view(template_name='educations/grade9_graphs.xhtml'), name='grade9_graphs_lab'),
     path('grade-8/integrated-science/diffusion/media/<slug:kind>/', diffusion_asset, name='diffusion_asset'),
     path('videos/<int:pk>/media/', uploaded_video_asset, name='uploaded_video_asset'),
     path('grade-8/integrated-science/force-and-energy/pressure-in-liquids/', TemplateView.as_view(template_name='educations/liquid_pressure.xhtml'), name='liquid_pressure_lab'),
